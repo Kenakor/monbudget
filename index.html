@@ -286,6 +286,77 @@
                 </div>
             </section>
 
+            <!-- ================= VUE 5 : PRÉVISIONS ================= -->
+            <section id="view-forecast" class="view-section hidden space-y-4">
+                <div>
+                    <h2 class="text-lg font-extrabold">Prévisions</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Où tu vas finir ce mois-ci, et ce qui t'attend le mois prochain.</p>
+                </div>
+
+                <!-- Fin du mois en cours -->
+                <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white p-5 shadow-lg">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-medium text-slate-300 uppercase tracking-wider">Fin de <span id="fc-cur-month"></span></span>
+                        <span id="fc-days-left" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-300"></span>
+                    </div>
+                    <p class="text-[11px] text-slate-300">Reste à dépenser par jour</p>
+                    <div id="fc-per-day" class="text-3xl font-extrabold tracking-tight my-1 truncate"></div>
+                    <p id="fc-per-day-hint" class="text-xs text-slate-300 mb-3"></p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/10 text-xs">
+                        <div class="bg-white/5 rounded-2xl p-3">
+                            <p class="text-[11px] text-slate-300">Solde prévu fin de mois</p>
+                            <p id="fc-cur-end" class="text-sm font-bold truncate"></p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-3">
+                            <p class="text-[11px] text-slate-300">Encore à payer (fixes)</p>
+                            <p id="fc-cur-fixed" class="text-sm font-bold text-rose-300 truncate"></p>
+                        </div>
+                    </div>
+                    <p id="fc-cur-detail" class="text-[11px] text-slate-400 mt-3 leading-relaxed"></p>
+                </div>
+
+                <!-- Alertes -->
+                <div id="fc-alerts-card" class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm space-y-2">
+                    <h3 class="text-sm font-bold">À surveiller</h3>
+                    <div id="fc-alerts" class="space-y-2"></div>
+                </div>
+
+                <!-- Mois prochain -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold">Prévision de <span id="fc-next-month"></span></h3>
+                        <span id="fc-next-basis" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 p-2.5">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Revenus</p>
+                            <p id="fc-next-inc" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 truncate"></p>
+                        </div>
+                        <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/40 p-2.5">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Dépenses</p>
+                            <p id="fc-next-exp" class="text-xs font-extrabold text-rose-600 dark:text-rose-400 truncate"></p>
+                        </div>
+                        <div class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-2.5">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Solde</p>
+                            <p id="fc-next-bal" class="text-xs font-extrabold truncate"></p>
+                        </div>
+                    </div>
+                    <div id="fc-next-cats" class="space-y-2.5 pt-1"></div>
+                </div>
+
+                <!-- Récurrents -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold">Revenus et dépenses fixes</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Salaire, loyer, crédit, abonnements, tontine…</p>
+                        </div>
+                        <button id="btn-add-recurring" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold btn-active">+ Ajouter</button>
+                    </div>
+                    <div id="fc-recurring-list" class="space-y-2"></div>
+                </div>
+            </section>
+
             <!-- ================= VUE 4 : PARAMÈTRES & SAUVEGARDE ================= -->
             <section id="view-settings" class="view-section hidden space-y-4">
                 <h2 class="text-lg font-extrabold">Paramètres & Données</h2>
@@ -386,21 +457,21 @@
 
         <!-- Barre de navigation inférieure fixe style Android -->
         <nav class="fixed bottom-0 left-0 right-0 max-w-lg mx-auto z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 px-2 py-1.5 flex justify-around items-center">
-            <button data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl text-emerald-600 dark:text-emerald-400 font-bold transition-colors">
+            <button data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-emerald-600 dark:text-emerald-400 font-bold transition-colors">
                 <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
                 </svg>
                 <span class="text-[11px]">Accueil</span>
             </button>
 
-            <button data-tab="transactions" class="nav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl text-slate-500 dark:text-slate-400 font-medium transition-colors">
+            <button data-tab="transactions" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-500 dark:text-slate-400 font-medium transition-colors">
                 <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
                 </svg>
                 <span class="text-[11px]">Opérations</span>
             </button>
 
-            <button data-tab="budgets" class="nav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl text-slate-500 dark:text-slate-400 font-medium transition-colors">
+            <button data-tab="budgets" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-500 dark:text-slate-400 font-medium transition-colors">
                 <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
@@ -408,7 +479,14 @@
                 <span class="text-[11px]">Budgets</span>
             </button>
 
-            <button data-tab="settings" class="nav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl text-slate-500 dark:text-slate-400 font-medium transition-colors">
+            <button data-tab="forecast" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-500 dark:text-slate-400 font-medium transition-colors">
+                <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+                </svg>
+                <span class="text-[11px]">Prévisions</span>
+            </button>
+
+            <button data-tab="settings" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-500 dark:text-slate-400 font-medium transition-colors">
                 <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -484,6 +562,49 @@
             </div>
         </div>
 
+        <!-- ================= MODALE OPÉRATION FIXE (RÉCURRENTE) ================= -->
+        <div id="rec-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
+            <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="rec-modal-title" class="text-base font-extrabold">Opération fixe</h3>
+                    <button id="btn-close-rec-modal" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">✕</button>
+                </div>
+                <form id="rec-form" class="space-y-4">
+                    <input type="hidden" id="rec-id">
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl">
+                        <button type="button" id="rec-type-expense" class="py-2.5 rounded-xl text-xs font-bold">Dépense (-)</button>
+                        <button type="button" id="rec-type-income" class="py-2.5 rounded-xl text-xs font-bold">Revenu (+)</button>
+                    </div>
+                    <input type="hidden" id="rec-type" value="expense">
+                    <div>
+                        <label for="rec-title" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Nom *</label>
+                        <input type="text" id="rec-title" required placeholder="Ex : Loyer, Salaire, Canal+, Tontine…"
+                            class="w-full text-sm font-medium bg-slate-100 dark:bg-slate-800 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="rec-amount" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Montant (<span class="currency-unit">FCFA</span>) *</label>
+                            <input type="number" id="rec-amount" required min="1" step="any" placeholder="0"
+                                class="w-full text-lg font-extrabold bg-slate-100 dark:bg-slate-800 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label for="rec-day" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Jour du mois *</label>
+                            <input type="number" id="rec-day" required min="1" max="31" step="1" placeholder="5"
+                                class="w-full text-lg font-extrabold bg-slate-100 dark:bg-slate-800 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="rec-category" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Catégorie</label>
+                        <select id="rec-category" class="w-full text-sm font-semibold bg-slate-100 dark:bg-slate-800 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none"></select>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" id="btn-delete-recurring" class="hidden flex-1 py-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-bold text-sm">Supprimer</button>
+                        <button type="submit" class="flex-1 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm btn-active">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
         <!-- ================= MODALE BUDGET PAR CATÉGORIE ================= -->
         <div id="cat-budget-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
@@ -551,6 +672,7 @@
         // État global de l'application
         let state = {
             transactions: [],
+            recurring: [], // opérations fixes : salaire, loyer, abonnements…
             budgets: {
                 global: 0,
                 categories: {} // ex: { alimentation: 60000 }
@@ -645,7 +767,7 @@
                     const t = tx.objectStore('transactions').getAll();
                     t.onsuccess = () => { res.transactions = t.result; };
                     const kv = tx.objectStore('kv_store');
-                    ['budgets', 'settings', 'meta'].forEach(k => {
+                    ['budgets', 'settings', 'meta', 'recurring'].forEach(k => {
                         const g = kv.get(k);
                         g.onsuccess = () => { res[k] = g.result ? g.result.value : null; };
                     });
@@ -654,6 +776,7 @@
                 if (r.budgets) state.budgets = { global: 0, categories: {}, ...r.budgets };
                 if (r.settings) state.settings = { ...state.settings, ...r.settings };
                 if (r.meta) meta = { ...meta, ...r.meta };
+                if (Array.isArray(r.recurring)) state.recurring = r.recurring;
 
                 // Base vide mais copie de secours présente : on restaure la copie.
                 const backup = readLocalBackup();
@@ -662,6 +785,7 @@
                     if (backup.budgets) state.budgets = { global: 0, categories: {}, ...backup.budgets };
                     if (backup.settings) state.settings = { ...state.settings, ...backup.settings };
                     if (backup.meta) meta = { ...meta, ...backup.meta };
+                    if (Array.isArray(backup.recurring)) state.recurring = backup.recurring;
                     await idbRun(['transactions', 'kv_store'], 'readwrite', (tx) => {
                         const s = tx.objectStore('transactions');
                         state.transactions.forEach(t => s.put(t));
@@ -669,6 +793,7 @@
                         kv.put({ key: 'budgets', value: state.budgets });
                         kv.put({ key: 'settings', value: state.settings });
                         kv.put({ key: 'meta', value: meta });
+                        kv.put({ key: 'recurring', value: state.recurring });
                     });
                     showToast(`${state.transactions.length} opération(s) restaurée(s) depuis la copie de secours`);
                 }
@@ -679,6 +804,7 @@
                     state.budgets = { global: 0, categories: {}, ...(parsed.budgets || {}) };
                     state.settings = { ...state.settings, ...(parsed.settings || {}) };
                     meta = { ...meta, ...(parsed.meta || {}) };
+                    if (Array.isArray(parsed.recurring)) state.recurring = parsed.recurring;
                 }
             }
         }
@@ -691,6 +817,7 @@
                     transactions: state.transactions,
                     budgets: state.budgets,
                     settings: state.settings,
+                    recurring: state.recurring,
                     meta
                 }));
             } catch (e) {
@@ -700,13 +827,14 @@
         }
 
         function snapshotState() {
-            return JSON.parse(JSON.stringify({ transactions: state.transactions, budgets: state.budgets, settings: state.settings, meta }));
+            return JSON.parse(JSON.stringify({ transactions: state.transactions, budgets: state.budgets, settings: state.settings, recurring: state.recurring, meta }));
         }
 
         function restoreSnapshot(s) {
             state.transactions = s.transactions;
             state.budgets = s.budgets;
             state.settings = s.settings;
+            state.recurring = s.recurring;
             meta = s.meta;
         }
 
@@ -1218,6 +1346,312 @@
             document.getElementById('cat-budget-modal').classList.remove('hidden');
         }
 
+        // --- 7b. PRÉVISIONS ---
+        // Une opération fixe (récurrente) : { id, type, title, amount, category, day }
+        const MONTHS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+        function monthLabel(ym) {
+            const [y, m] = ym.split('-').map(Number);
+            return `${MONTHS_FR[m - 1]} ${y}`;
+        }
+
+        function shiftMonth(ym, delta) {
+            const [y, m] = ym.split('-').map(Number);
+            const d = new Date(y, m - 1 + delta, 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function daysInMonth(ym) {
+            const [y, m] = ym.split('-').map(Number);
+            return new Date(y, m, 0).getDate();
+        }
+
+        function normalizeText(s) {
+            return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+        }
+
+        // Retrouve, dans les opérations d'un mois, celle qui correspond à une opération fixe :
+        // même nom, ou même catégorie et même type avec un montant proche (± 15 %).
+        function findRecurringMatch(rec, monthTxs, used) {
+            const title = normalizeText(rec.title);
+            const byTitle = monthTxs.find(t => !used.has(t.id) && t.type === rec.type && normalizeText(t.title) === title);
+            if (byTitle) return byTitle;
+            return monthTxs.find(t => !used.has(t.id) && t.type === rec.type && t.category === rec.category
+                && Math.abs(Number(t.amount) - rec.amount) <= rec.amount * 0.15) || null;
+        }
+
+        // Sépare les opérations d'un mois entre « fixes reconnues » et « variables ».
+        function splitMonth(ym) {
+            const txs = state.transactions.filter(t => t.date && t.date.startsWith(ym));
+            const used = new Set();
+            const recStatus = (state.recurring || []).map(rec => {
+                const match = findRecurringMatch(rec, txs, used);
+                if (match) used.add(match.id);
+                return { rec, match };
+            });
+            const variable = txs.filter(t => !used.has(t.id));
+            return { txs, recStatus, variable };
+        }
+
+        // Moyenne mensuelle des dépenses variables par catégorie, sur les 3 derniers mois complets
+        // qui contiennent au moins une opération (on n'invente pas des mois vides avant le début).
+        function variableExpenseAverages(currentYm) {
+            const months = [];
+            for (let i = 1; i <= 12 && months.length < 3; i++) {
+                const ym = shiftMonth(currentYm, -i);
+                if (state.transactions.some(t => t.date && t.date.startsWith(ym))) months.push(ym);
+            }
+            const perCat = {};
+            months.forEach(ym => {
+                splitMonth(ym).variable.filter(t => t.type === 'expense').forEach(t => {
+                    perCat[t.category] = (perCat[t.category] || 0) + Number(t.amount);
+                });
+            });
+            const n = months.length;
+            const avg = {};
+            Object.keys(perCat).forEach(k => { avg[k] = perCat[k] / n; });
+            return { avg, monthsUsed: n };
+        }
+
+        function sum(arr, f) { return arr.reduce((s, x) => s + f(x), 0); }
+
+        function computeForecast() {
+            const today = new Date();
+            const curYm = localISODate(today).slice(0, 7);
+            const nextYm = shiftMonth(curYm, 1);
+            const dim = daysInMonth(curYm);
+            const dayOfMonth = today.getDate();
+            const daysLeft = dim - dayOfMonth + 1; // aujourd'hui compris
+            const elapsedRatio = dayOfMonth / dim;
+
+            const cur = splitMonth(curYm);
+            const realIncome = sum(cur.txs.filter(t => t.type === 'income'), t => Number(t.amount));
+            const realExpense = sum(cur.txs.filter(t => t.type === 'expense'), t => Number(t.amount));
+            const pending = cur.recStatus.filter(s => !s.match);
+            const pendingIncome = sum(pending.filter(s => s.rec.type === 'income'), s => s.rec.amount);
+            const pendingExpense = sum(pending.filter(s => s.rec.type === 'expense'), s => s.rec.amount);
+
+            const { avg, monthsUsed } = variableExpenseAverages(curYm);
+            const variableSpentNow = sum(cur.variable.filter(t => t.type === 'expense'), t => Number(t.amount));
+            // Dépenses variables attendues sur tout le mois : moyenne historique si on l'a,
+            // sinon le rythme actuel prolongé jusqu'à la fin du mois.
+            const avgVariableTotal = sum(Object.values(avg), v => v);
+            let expectedVariableMonth;
+            // Par prudence, après le 10 du mois, on retient le plus élevé entre la moyenne et le rythme actuel.
+            const paceTotal = variableSpentNow / elapsedRatio;
+            if (monthsUsed > 0) expectedVariableMonth = dayOfMonth >= 10 ? Math.max(avgVariableTotal, paceTotal) : Math.max(avgVariableTotal, variableSpentNow);
+            else expectedVariableMonth = dayOfMonth > 0 ? variableSpentNow / elapsedRatio : variableSpentNow;
+            const variableStillToCome = Math.max(0, expectedVariableMonth - variableSpentNow);
+
+            const endOfMonthBalance = realIncome + pendingIncome - realExpense - pendingExpense - variableStillToCome;
+
+            // Reste à dépenser par jour : l'argent du mois encore libre, une fois les fixes payés.
+            let available = realIncome + pendingIncome - realExpense - pendingExpense;
+            let basis = 'income';
+            const gBudget = Number(state.budgets.global || 0);
+            if (realIncome + pendingIncome === 0 && gBudget > 0) {
+                available = gBudget - realExpense - pendingExpense;
+                basis = 'budget';
+            } else if (realIncome + pendingIncome === 0) {
+                basis = 'none';
+            }
+            const perDay = available / daysLeft;
+
+            // Mois prochain
+            const recs = state.recurring || [];
+            const nextIncome = sum(recs.filter(r => r.type === 'income'), r => r.amount);
+            const nextFixedExpense = sum(recs.filter(r => r.type === 'expense'), r => r.amount);
+            const nextVarByCat = monthsUsed > 0 ? avg : {};
+            if (monthsUsed === 0 && variableSpentNow > 0) {
+                cur.variable.filter(t => t.type === 'expense').forEach(t => {
+                    nextVarByCat[t.category] = (nextVarByCat[t.category] || 0) + Number(t.amount) / elapsedRatio;
+                });
+            }
+            const catTotals = {};
+            recs.filter(r => r.type === 'expense').forEach(r => { catTotals[r.category] = (catTotals[r.category] || 0) + r.amount; });
+            Object.entries(nextVarByCat).forEach(([k, v]) => { catTotals[k] = (catTotals[k] || 0) + v; });
+            const nextExpense = sum(Object.values(catTotals), v => v);
+
+            // Alertes : catégories dont le rythme actuel dépasse nettement la moyenne ou le plafond
+            const alerts = [];
+            if (dayOfMonth >= 5) {
+                const curByCat = {};
+                cur.variable.filter(t => t.type === 'expense').forEach(t => { curByCat[t.category] = (curByCat[t.category] || 0) + Number(t.amount); });
+                Object.entries(curByCat).forEach(([k, spent]) => {
+                    const projected = spent / elapsedRatio;
+                    const ref = avg[k];
+                    if (ref && projected > ref * 1.2 && projected - ref > 1000) {
+                        alerts.push({ level: 'warn', cat: k, text: `à ce rythme ${formatMoney(projected)} ce mois, contre ${formatMoney(ref)} en moyenne` });
+                    }
+                });
+            }
+            Object.entries(state.budgets.categories || {}).forEach(([k, limit]) => {
+                const spent = sum(cur.txs.filter(t => t.type === 'expense' && t.category === k), t => Number(t.amount));
+                if (spent > limit) alerts.push({ level: 'over', cat: k, text: `plafond dépassé : ${formatMoney(spent)} sur ${formatMoney(limit)}` });
+                else if (dayOfMonth >= 5 && spent / elapsedRatio > limit) alerts.push({ level: 'warn', cat: k, text: `à ce rythme, le plafond de ${formatMoney(limit)} sera dépassé` });
+            });
+            if (endOfMonthBalance < 0 && (realIncome + pendingIncome) > 0) {
+                alerts.unshift({ level: 'over', cat: null, text: `Fin de mois dans le rouge prévue : ${formatMoney(endOfMonthBalance)}. Réduis tes dépenses variables ou reporte une dépense.` });
+            }
+
+            return {
+                curYm, nextYm, daysLeft, dayOfMonth, cur, pending, pendingExpense, pendingIncome,
+                realIncome, realExpense, variableStillToCome, endOfMonthBalance, perDay, basis,
+                monthsUsed, nextIncome, nextExpense, nextFixedExpense, catTotals, alerts
+            };
+        }
+
+        function renderForecast() {
+            const f = computeForecast();
+            const set = (id, v) => { document.getElementById(id).textContent = v; };
+
+            set('fc-cur-month', monthLabel(f.curYm));
+            set('fc-days-left', `${f.daysLeft} jour${f.daysLeft > 1 ? 's' : ''} restant${f.daysLeft > 1 ? 's' : ''}`);
+
+            const perDayEl = document.getElementById('fc-per-day');
+            if (f.basis === 'none') {
+                perDayEl.textContent = '—';
+                set('fc-per-day-hint', 'Ajoute ton salaire dans « Revenus et dépenses fixes » ci-dessous, ou un budget global, pour connaître ton reste par jour.');
+            } else {
+                perDayEl.textContent = formatMoney(Math.max(0, f.perDay));
+                perDayEl.className = `text-3xl font-extrabold tracking-tight my-1 truncate ${f.perDay < 0 ? 'text-rose-400' : ''}`;
+                set('fc-per-day-hint', f.perDay < 0
+                    ? `Tu as déjà dépassé de ${formatMoney(-f.perDay * f.daysLeft)} ce que le mois te permet.`
+                    : (f.basis === 'budget' ? 'Calculé sur ton budget global, après les dépenses fixes à venir.' : 'Calculé sur tes revenus du mois, après les dépenses fixes à venir.'));
+            }
+
+            const endEl = document.getElementById('fc-cur-end');
+            endEl.textContent = formatMoney(f.endOfMonthBalance);
+            endEl.className = `text-sm font-bold truncate ${f.endOfMonthBalance < 0 ? 'text-rose-300' : 'text-emerald-300'}`;
+            set('fc-cur-fixed', formatMoney(f.pendingExpense));
+            set('fc-cur-detail', `Revenus du mois ${formatMoney(f.realIncome + f.pendingIncome)}${f.pendingIncome > 0 ? ` (dont ${formatMoney(f.pendingIncome)} à venir)` : ''} · déjà dépensé ${formatMoney(f.realExpense)} · dépenses courantes encore attendues d'ici la fin du mois ${formatMoney(f.variableStillToCome)}.`);
+
+            // Alertes
+            const alertsEl = document.getElementById('fc-alerts');
+            if (f.alerts.length === 0) {
+                alertsEl.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400">Rien d'anormal pour l'instant. ${f.monthsUsed === 0 ? 'Les comparaisons arriveront quand tu auras un mois complet de données.' : ''}</p>`;
+            } else {
+                alertsEl.innerHTML = f.alerts.map(a => {
+                    const cat = a.cat ? getCategoryMeta(a.cat) : null;
+                    const color = a.level === 'over' ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300';
+                    return `<div class="p-3 rounded-2xl text-xs ${color}">${cat ? `<strong>${cat.icon} ${cat.name}</strong> : ` : ''}${escapeHTML(a.text)}</div>`;
+                }).join('');
+            }
+
+            // Mois prochain
+            set('fc-next-month', monthLabel(f.nextYm));
+            set('fc-next-basis', f.monthsUsed > 0 ? `moyenne sur ${f.monthsUsed} mois` : 'estimation sur ce mois');
+            set('fc-next-inc', formatMoney(f.nextIncome));
+            set('fc-next-exp', formatMoney(f.nextExpense));
+            const nb = f.nextIncome - f.nextExpense;
+            const nbEl = document.getElementById('fc-next-bal');
+            nbEl.textContent = formatMoney(nb);
+            nbEl.className = `text-xs font-extrabold truncate ${nb < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`;
+            const cats = Object.entries(f.catTotals).sort((a, b) => b[1] - a[1]);
+            const max = cats.length ? cats[0][1] : 0;
+            document.getElementById('fc-next-cats').innerHTML = cats.length === 0
+                ? `<p class="text-xs text-slate-500 dark:text-slate-400">Pas encore assez de données. Ajoute tes dépenses fixes et quelques dépenses courantes.</p>`
+                : cats.map(([k, v]) => {
+                    const c = getCategoryMeta(k);
+                    return `<div>
+                        <div class="flex justify-between text-xs mb-1"><span class="font-medium">${c.icon} ${c.name}</span><span class="font-bold">${formatMoney(v)}</span></div>
+                        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${max ? Math.max(3, v / max * 100) : 0}%;background-color:${c.color}"></div></div>
+                    </div>`;
+                }).join('');
+
+            // Liste des fixes, avec leur état ce mois-ci
+            const listEl = document.getElementById('fc-recurring-list');
+            const statusById = new Map(f.cur.recStatus.map(s => [s.rec.id, s.match]));
+            const recs = (state.recurring || []).slice().sort((a, b) => a.day - b.day);
+            if (recs.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400">Aucune pour l'instant. Commence par ton salaire et ton loyer : les prévisions deviennent tout de suite plus justes.</p>`;
+            } else {
+                listEl.innerHTML = recs.map(r => {
+                    const c = getCategoryMeta(r.category);
+                    const done = statusById.get(r.id);
+                    const sign = r.type === 'income' ? '+' : '-';
+                    return `<div data-rec-id="${escapeHTML(r.id)}" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 flex items-center justify-between gap-2">
+                        <button data-rec-action="edit" class="flex items-center gap-2.5 min-w-0 text-left">
+                            <span class="text-lg">${c.icon}</span>
+                            <span class="min-w-0">
+                                <span class="block text-xs font-bold truncate">${escapeHTML(r.title)}</span>
+                                <span class="block text-[11px] text-slate-500 dark:text-slate-400">le ${r.day} · ${sign}${formatMoney(r.amount)}</span>
+                            </span>
+                        </button>
+                        ${done
+                            ? `<span class="shrink-0 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">✓ ${r.type === 'income' ? 'reçu' : 'payé'}</span>`
+                            : `<button data-rec-action="record" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold btn-active">${r.type === 'income' ? 'Reçu' : 'Payé'} ✓</button>`}
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        // --- Gestion des opérations fixes ---
+        function setRecType(type) {
+            document.getElementById('rec-type').value = type;
+            document.getElementById('rec-type-expense').className = `py-2.5 rounded-xl text-xs font-bold ${type === 'expense' ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'}`;
+            document.getElementById('rec-type-income').className = `py-2.5 rounded-xl text-xs font-bold ${type === 'income' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'}`;
+            const sel = document.getElementById('rec-category');
+            if (type === 'income' && sel.value !== 'salaire' && sel.value !== 'autre') sel.value = 'salaire';
+            if (type === 'expense' && sel.value === 'salaire') sel.value = 'logement';
+        }
+
+        function openRecurringModal(id) {
+            const sel = document.getElementById('rec-category');
+            sel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+            const r = id ? (state.recurring || []).find(x => x.id === id) : null;
+            document.getElementById('rec-modal-title').textContent = r ? 'Modifier l\'opération fixe' : 'Nouvelle opération fixe';
+            document.getElementById('rec-id').value = r ? r.id : '';
+            document.getElementById('rec-title').value = r ? r.title : '';
+            document.getElementById('rec-amount').value = r ? r.amount : '';
+            document.getElementById('rec-day').value = r ? r.day : '';
+            sel.value = r ? r.category : 'logement';
+            setRecType(r ? r.type : 'expense');
+            if (r) sel.value = r.category;
+            document.getElementById('btn-delete-recurring').classList.toggle('hidden', !r);
+            document.getElementById('rec-modal').classList.remove('hidden');
+        }
+
+        async function saveRecurringList(list) {
+            return commit({
+                idbWork: (tx) => tx.objectStore('kv_store').put({ key: 'recurring', value: list }),
+                applyState: () => { state.recurring = list; }
+            });
+        }
+
+        // Crée l'opération réelle du mois pour une opération fixe (« Payé ✓ » / « Reçu ✓ »).
+        async function recordRecurring(id) {
+            const r = (state.recurring || []).find(x => x.id === id);
+            if (!r) return;
+            const ym = localISODate().slice(0, 7);
+            const day = Math.min(r.day, daysInMonth(ym), new Date().getDate());
+            const record = { id: newId('tx'), type: r.type, amount: r.amount, title: r.title, category: r.category, date: `${ym}-${String(day).padStart(2, '0')}`, note: 'Opération fixe', createdAt: Date.now() };
+            const saved = await commit({
+                stores: ['transactions'],
+                idbWork: (tx) => tx.objectStore('transactions').put(record),
+                applyState: () => { state.transactions = state.transactions.concat(record); }
+            });
+            if (!saved) return;
+            renderAll();
+            showToast(`${r.title} enregistré`);
+        }
+
+        function sanitizeRecurring(list) {
+            if (!Array.isArray(list)) return null;
+            return list.map(r => {
+                const amount = Number(r && r.amount);
+                const day = Math.round(Number(r && r.day));
+                const title = r && typeof r.title === 'string' ? r.title.trim().slice(0, 100) : '';
+                if (!title || !isFinite(amount) || amount <= 0 || !(day >= 1 && day <= 31)) return null;
+                return {
+                    id: cleanId(r.id) || newId('rec'),
+                    type: r.type === 'income' ? 'income' : 'expense',
+                    title, amount, day,
+                    category: CATEGORIES.some(c => c.id === r.category) ? r.category : 'autre'
+                };
+            }).filter(Boolean);
+        }
+
         // --- 8. AJOUT / MODIFICATION / SUPPRESSION DE TRANSACTION ---
         function populateCategorySelectors() {
             // Select filtre
@@ -1331,6 +1765,7 @@
                 currency: state.settings.currency,
                 settings: state.settings,
                 budgets: state.budgets,
+                recurring: state.recurring,
                 transactions: state.transactions
             }, null, 2);
         }
@@ -1515,6 +1950,7 @@
                 let rawTxs = [];
                 let importedBudgets = null;
                 let importedSettings = null;
+                let importedRecurring = null;
 
                 const name = file.name.toLowerCase();
                 if (name.endsWith('.json')) {
@@ -1523,6 +1959,8 @@
                     else if (data && Array.isArray(data.transactions)) rawTxs = data.transactions;
                     if (data && !Array.isArray(data)) {
                         importedBudgets = sanitizeBudgets(data.budgets);
+                        importedRecurring = sanitizeRecurring(data.recurring);
+                        if (importedRecurring && importedRecurring.length === 0) importedRecurring = null;
                         const s = data.settings || (data.currency ? { currency: data.currency } : null);
                         if (s && typeof s === 'object') {
                             importedSettings = {};
@@ -1554,6 +1992,7 @@
                 let msg = `${incoming.size} opération(s) valide(s) : ${added} nouvelle(s), ${replaced} déjà présente(s) qui seront remplacée(s).`;
                 if (rejected > 0) msg += ` ${rejected} ligne(s) invalide(s) seront ignorée(s).`;
                 if (importedBudgets) msg += ' Les budgets du fichier remplaceront vos budgets actuels.';
+                if (importedRecurring) msg += ` Les ${importedRecurring.length} opération(s) fixe(s) du fichier remplaceront les vôtres.`;
                 msg += ' Vos autres opérations sont conservées.';
 
                 const ok = await showConfirm('Importer la sauvegarde', msg);
@@ -1567,6 +2006,7 @@
                         const kv = tx.objectStore('kv_store');
                         if (importedBudgets) kv.put({ key: 'budgets', value: importedBudgets });
                         if (importedSettings) kv.put({ key: 'settings', value: { ...state.settings, ...importedSettings } });
+                        if (importedRecurring) kv.put({ key: 'recurring', value: importedRecurring });
                     },
                     applyState: () => {
                         const map = new Map(state.transactions.map(t => [t.id, t]));
@@ -1574,6 +2014,7 @@
                         state.transactions = Array.from(map.values());
                         if (importedBudgets) state.budgets = importedBudgets;
                         if (importedSettings) state.settings = { ...state.settings, ...importedSettings };
+                        if (importedRecurring) state.recurring = importedRecurring;
                     }
                 });
                 if (!saved) return;
@@ -1679,6 +2120,7 @@
             renderDashboard();
             renderTransactionsList();
             renderBudgetsView();
+            renderForecast();
             renderBackupStatus();
             renderStorageStatus();
         }
@@ -1706,6 +2148,46 @@
             document.getElementById('category-budgets-list').addEventListener('click', (e) => {
                 const row = e.target.closest('[data-budget-cat]');
                 if (row) openCategoryBudgetModal(row.dataset.budgetCat);
+            });
+
+            // Prévisions : opérations fixes
+            document.getElementById('btn-add-recurring').addEventListener('click', () => openRecurringModal(null));
+            document.getElementById('btn-close-rec-modal').addEventListener('click', () => document.getElementById('rec-modal').classList.add('hidden'));
+            document.getElementById('rec-type-expense').addEventListener('click', () => setRecType('expense'));
+            document.getElementById('rec-type-income').addEventListener('click', () => setRecType('income'));
+            document.getElementById('fc-recurring-list').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-rec-action]');
+                const id = btn && btn.closest('[data-rec-id]')?.dataset.recId;
+                if (!id) return;
+                if (btn.dataset.recAction === 'edit') openRecurringModal(id);
+                else if (btn.dataset.recAction === 'record') recordRecurring(id);
+            });
+            document.getElementById('rec-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('rec-id').value;
+                const [item] = sanitizeRecurring([{
+                    id: id || newId('rec'),
+                    type: document.getElementById('rec-type').value,
+                    title: document.getElementById('rec-title').value,
+                    amount: parseFloat(document.getElementById('rec-amount').value),
+                    day: parseInt(document.getElementById('rec-day').value, 10),
+                    category: document.getElementById('rec-category').value
+                }]);
+                if (!item) { showToast('Vérifiez le nom, le montant et le jour (1 à 31)'); return; }
+                const list = id ? state.recurring.map(r => r.id === id ? item : r) : state.recurring.concat(item);
+                if (!(await saveRecurringList(list))) return;
+                document.getElementById('rec-modal').classList.add('hidden');
+                renderAll();
+                showToast('Opération fixe enregistrée');
+            });
+            document.getElementById('btn-delete-recurring').addEventListener('click', async () => {
+                const id = document.getElementById('rec-id').value;
+                const ok = await showConfirm('Supprimer l\'opération fixe', 'Elle ne sera plus prise en compte dans les prévisions. Les opérations déjà enregistrées restent.');
+                if (!ok) return;
+                if (!(await saveRecurringList(state.recurring.filter(r => r.id !== id)))) return;
+                document.getElementById('rec-modal').classList.add('hidden');
+                renderAll();
+                showToast('Opération fixe supprimée');
             });
 
             // Sélecteur de mois global
