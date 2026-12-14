@@ -1,4 +1,4 @@
-# MonBudget
+# Bedou Magique
 
 Application de suivi des dépenses, 100 % hors ligne (PWA). Les données restent dans le téléphone (IndexedDB).
 

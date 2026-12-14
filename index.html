@@ -7,8 +7,8 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="description" content="Application de suivi des dépenses et budget personnel 100% hors ligne pour Android.">
-    <title>MonBudget - Suivi des Dépenses Hors Ligne</title>
+    <meta name="description" content="Bedou Magique : suivi des dépenses et budget personnel, 100% hors ligne.">
+    <title>Bedou Magique - Suivi des Dépenses</title>
 
     <!-- Manifeste PWA, icônes et styles locaux : rien n'est chargé depuis internet -->
     <link rel="manifest" href="manifest.webmanifest">
@@ -61,13 +61,9 @@
         <!-- En-tête supérieur fixe -->
         <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-sm shadow-emerald-500/30">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
-                    </svg>
-                </div>
+                <img src="icons/icon-192.png" alt="" width="36" height="36" class="w-9 h-9 rounded-xl shadow-sm">
                 <div>
-                    <h1 class="font-bold text-base leading-tight tracking-tight">MonBudget</h1>
+                    <h1 class="font-bold text-base leading-tight tracking-tight">Bedou Magique</h1>
                     <div class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>100% Hors Ligne</span>
@@ -349,7 +345,7 @@
                         <li>Ouvrez cette page dans <strong>Google Chrome</strong> sur votre téléphone Android.</li>
                         <li>Appuyez sur le menu <strong>⋮</strong> (trois points en haut à droite).</li>
                         <li>Sélectionnez <strong>« Ajouter à l'écran d'accueil »</strong> ou <strong>« Installer l'application »</strong>.</li>
-                        <li>L'icône <strong>MonBudget</strong> apparaîtra sur votre téléphone et fonctionnera <strong>sans connexion Internet</strong>.</li>
+                        <li>L'icône <strong>Bedou Magique</strong> apparaîtra sur votre téléphone et fonctionnera <strong>sans connexion Internet</strong>.</li>
                     </ol>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400">Une fois installée, Chrome protège mieux vos données contre l'effacement automatique.</p>
                     <button id="btn-manual-install-guide" class="mt-2 w-full py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-xs shadow-sm btn-active">
@@ -1321,7 +1317,7 @@
 
         function buildJSONBackup() {
             return JSON.stringify({
-                app: 'MonBudget PWA',
+                app: 'Bedou Magique',
                 formatVersion: EXPORT_FORMAT_VERSION,
                 exportedAt: new Date().toISOString(),
                 currency: state.settings.currency,
@@ -1332,7 +1328,7 @@
         }
 
         function backupFilename() {
-            return `monbudget-sauvegarde-${localISODate()}.json`;
+            return `bedou-magique-sauvegarde-${localISODate()}.json`;
         }
 
         async function exportJSON() {
@@ -1354,7 +1350,7 @@
         async function shareBackup() {
             const file = new File([buildJSONBackup()], backupFilename(), { type: 'application/json' });
             try {
-                await navigator.share({ files: [file], title: 'Sauvegarde MonBudget' });
+                await navigator.share({ files: [file], title: 'Sauvegarde Bedou Magique' });
                 await markExported();
                 showToast('Sauvegarde envoyée');
             } catch (e) {
@@ -1388,7 +1384,7 @@
             ].map(csvField).join(';'));
 
             const csvContent = '﻿' + [headers.join(';'), ...rows].join('\r\n');
-            triggerDownload(csvContent, `monbudget-export-${localISODate()}.csv`, 'text/csv;charset=utf-8;');
+            triggerDownload(csvContent, `bedou-magique-export-${localISODate()}.csv`, 'text/csv;charset=utf-8;');
             showToast('Fichier CSV exporté');
         }
 

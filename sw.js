@@ -1,6 +1,6 @@
-// Service worker de MonBudget : garde l'app en cache pour qu'elle s'ouvre sans réseau.
+// Service worker de Bedou Magique : garde l'app en cache pour qu'elle s'ouvre sans réseau.
 // À chaque nouvelle version publiée, augmenter CACHE_VERSION pour forcer la mise à jour.
-const CACHE_VERSION = 'monbudget-v2';
+const CACHE_VERSION = 'bedou-magique-v3';
 const APP_FILES = [
   './',
   './index.html',
