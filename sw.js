@@ -1,6 +1,6 @@
 // Service worker de Bedou Magique : garde l'app en cache pour qu'elle s'ouvre sans réseau.
-// À chaque nouvelle version publiée, augmenter CACHE_VERSION pour forcer la mise à jour.
-const CACHE_VERSION = 'bedou-magique-v3';
+// À chaque nouvelle version publiée, augmenter CACHE_VERSION.
+const CACHE_VERSION = 'bedou-magique-v4';
 const APP_FILES = [
   './',
   './index.html',
@@ -16,10 +16,15 @@ const APP_FILES = [
   './fonts/inter-latin-700-normal.woff2',
   './fonts/inter-latin-800-normal.woff2'
 ];
+const NETWORK_TIMEOUT_MS = 3000;
 
 self.addEventListener('install', (event) => {
-  // Si un seul fichier manque, l'installation échoue : pas de cache à moitié rempli.
-  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' contourne le cache HTTP : on stocke bien la nouvelle version des fichiers.
+  event.waitUntil(
+    caches.open(CACHE_VERSION)
+      .then((cache) => cache.addAll(APP_FILES.map((u) => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -30,25 +35,28 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Stratégie : réponse immédiate depuis le cache, mise à jour du cache en arrière-plan si le réseau est là.
+// Réseau d'abord (version la plus récente dès qu'il y a internet), cache en secours
+// si le réseau est absent ou met plus de 3 secondes à répondre.
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  const key = req.mode === 'navigate' ? './index.html' : req;
 
-  const isPage = req.mode === 'navigate';
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_VERSION);
-    const cached = await cache.match(isPage ? './index.html' : req, { ignoreSearch: true });
-    const network = fetch(req).then((res) => {
-      if (res && res.ok) cache.put(isPage ? './index.html' : req, res.clone());
+    const network = fetch(req, { cache: 'no-cache' }).then((res) => {
+      if (res && res.ok) cache.put(key, res.clone());
       return res;
-    }).catch(() => null);
-
-    if (cached) {
-      event.waitUntil(network);
-      return cached;
+    });
+    const timeout = new Promise((resolve) => setTimeout(resolve, NETWORK_TIMEOUT_MS, null));
+    try {
+      const res = await Promise.race([network, timeout]);
+      if (res) return res;
+    } catch (e) { /* hors ligne */ }
+    const cached = await cache.match(key, { ignoreSearch: true });
+    if (cached) return cached;
+    try { return await network; } catch (e) {
+      return new Response('Hors ligne', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
-    const res = await network;
-    return res || new Response('Hors ligne', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   })());
 });
