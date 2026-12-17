@@ -432,17 +432,16 @@
                     </button>
                 </div>
 
-                <!-- Données de démonstration / Réinitialisation -->
-                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm space-y-2.5">
-                    <h3 class="text-sm font-bold">Gestion avancée</h3>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button id="btn-seed-demo" class="py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold btn-active">
-                            Données d'exemple
-                        </button>
-                        <button id="btn-clear-all" class="py-2.5 px-3 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-semibold btn-active">
-                            Tout effacer
-                        </button>
-                    </div>
+                <!-- Réinitialisation -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-rose-200 dark:border-rose-900 shadow-sm space-y-2.5">
+                    <h3 class="text-sm font-bold">🧹 Réinitialiser l'app</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Efface tous tes essais pour repartir de zéro : opérations, budgets, opérations fixes et prévisions. La devise et le thème sont gardés.</p>
+                    <button id="btn-clear-all" class="w-full py-3 px-3 rounded-2xl bg-rose-600 text-white text-xs font-bold btn-active">
+                        Réinitialiser l'app
+                    </button>
+                    <button id="btn-seed-demo" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold btn-active">
+                        Ajouter des données d'exemple
+                    </button>
                 </div>
             </section>
         </main>
@@ -621,6 +620,27 @@
                 <div class="flex gap-2">
                     <button id="btn-remove-cat-budget" class="flex-1 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Désactiver</button>
                     <button id="btn-save-cat-budget" class="flex-1 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-bold">Valider</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= MODALE RÉINITIALISATION ================= -->
+        <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                <h3 class="text-base font-extrabold">Réinitialiser l'app</h3>
+                <p id="reset-summary" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                <div id="reset-backup-box" class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-xs text-amber-800 dark:text-amber-300 space-y-2">
+                    <p>Tu veux garder une copie avant ? Elle te permettra de tout récupérer avec « Importer ».</p>
+                    <button id="reset-backup-btn" type="button" class="w-full py-2 rounded-xl bg-amber-500 text-white font-bold">Sauvegarder d'abord</button>
+                </div>
+                <div>
+                    <label for="reset-confirm-input" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Pour confirmer, tape <strong class="text-rose-600">EFFACER</strong></label>
+                    <input type="text" id="reset-confirm-input" autocomplete="off" autocapitalize="characters" placeholder="EFFACER"
+                        class="w-full text-sm font-bold bg-slate-100 dark:bg-slate-800 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-rose-500 outline-none">
+                </div>
+                <div class="flex gap-2.5">
+                    <button id="reset-cancel-btn" type="button" class="flex-1 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Annuler</button>
+                    <button id="reset-ok-btn" type="button" disabled class="flex-1 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-bold disabled:opacity-40">Tout effacer</button>
                 </div>
             </div>
         </div>
@@ -2349,28 +2369,52 @@
 
             // Données démo & Reset
             document.getElementById('btn-seed-demo').addEventListener('click', seedDemoData);
-            document.getElementById('btn-clear-all').addEventListener('click', async () => {
-                const unsaved = state.transactions.length > 0 && meta.lastChangeAt > meta.lastExportAt;
-                const warning = unsaved
-                    ? '⚠️ Vos dernières modifications ne sont PAS sauvegardées. Toutes vos transactions et budgets seront définitivement supprimés. Exportez d\'abord si vous voulez les garder. Continuer quand même ?'
-                    : 'Toutes vos transactions et budgets locaux seront définitivement supprimés. Continuer ?';
-                const ok = await showConfirm('Tout effacer', warning);
-                if (!ok) return;
+            // Réinitialisation complète (confirmation forte : taper EFFACER)
+            const resetModal = document.getElementById('reset-modal');
+            const resetInput = document.getElementById('reset-confirm-input');
+            const resetOk = document.getElementById('reset-ok-btn');
+            const closeReset = () => resetModal.classList.add('hidden');
+            document.getElementById('btn-clear-all').addEventListener('click', () => {
+                const n = state.transactions.length, r = (state.recurring || []).length;
+                const nb = (state.budgets.global ? 1 : 0) + Object.keys(state.budgets.categories || {}).length;
+                document.getElementById('reset-summary').textContent =
+                    `Seront définitivement effacés : ${n} opération(s), ${r} opération(s) fixe(s) et ${nb} budget(s). Les prévisions repartiront de zéro. Cette action est irréversible.`;
+                document.getElementById('reset-backup-box').classList.toggle('hidden', n + r + nb === 0);
+                resetInput.value = '';
+                resetOk.disabled = true;
+                resetModal.classList.remove('hidden');
+            });
+            resetInput.addEventListener('input', () => {
+                resetOk.disabled = resetInput.value.trim().toUpperCase() !== 'EFFACER';
+            });
+            document.getElementById('reset-cancel-btn').addEventListener('click', closeReset);
+            document.getElementById('reset-backup-btn').addEventListener('click', backupNow);
+            resetOk.addEventListener('click', async () => {
+                if (resetInput.value.trim().toUpperCase() !== 'EFFACER') return;
                 const emptyBudgets = { global: 0, categories: {} };
                 const saved = await commit({
                     stores: ['transactions'],
                     idbWork: (tx) => {
                         tx.objectStore('transactions').clear();
-                        tx.objectStore('kv_store').put({ key: 'budgets', value: emptyBudgets });
+                        const kv = tx.objectStore('kv_store');
+                        kv.put({ key: 'budgets', value: emptyBudgets });
+                        kv.put({ key: 'recurring', value: [] });
                     },
                     applyState: () => {
                         state.transactions = [];
                         state.budgets = emptyBudgets;
+                        state.recurring = [];
+                        meta.lastChangeAt = 0;
+                        meta.lastExportAt = 0;
                     }
                 });
                 if (!saved) return;
-                renderAll();
-                showToast('Toutes les données ont été effacées');
+                // Réenregistre meta remis à zéro (commit l'a écrit avant applyState)
+                await commit({ applyState: () => {}, isDataChange: false });
+                closeReset();
+                state.selectedMonth = localISODate().slice(0, 7);
+                switchTab('dashboard');
+                showToast('App réinitialisée : tu repars de zéro');
             });
         }
 
