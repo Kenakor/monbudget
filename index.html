@@ -239,105 +239,92 @@
                 <button id="btn-reminder-backup" class="shrink-0 px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold btn-active">Sauvegarder</button>
             </div>
 
-            <!-- ================= VUE 1 : TABLEAU DE BORD ================= -->
+            <!-- ================= VUE 1 : ACCUEIL (simple) ================= -->
             <section id="view-dashboard" class="view-section space-y-4">
 
-                <!-- Carte héros : solde du mois -->
+                <!-- 1. Mon argent -->
                 <div class="hero-card text-white p-5">
                     <div class="hero-orb hero-orb-1"></div><div class="hero-orb hero-orb-2"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between">
-                            <span class="text-[12px] font-semibold text-white/75">Solde du mois</span>
-                            <span id="dashboard-currency-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15">FCFA</span>
+                            <span class="text-[13px] font-semibold text-white/80">💼 Mon argent aujourd'hui</span>
+                            <span id="dash-streak" class="glass-pill">🔥 0 jour</span>
                         </div>
                         <div id="dash-balance" class="money text-[34px] leading-tight font-extrabold tracking-tight mt-1 truncate">0 FCFA</div>
-                        <p id="dash-global-balance" class="text-xs text-white/70">Solde cumulé total : 0 FCFA</p>
-                        <div class="flex items-center gap-2 mt-4">
-                            <span id="dash-streak" class="glass-pill">🔥 0 jour</span>
-                            <span id="dash-level" class="glass-pill">⭐ Niveau 1</span>
+                        <p id="dash-balance-hint" class="text-[11px] text-white/70"></p>
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <div class="rounded-2xl bg-white/15 px-3 py-2">
+                                <p class="text-[10.5px] text-white/75">Rentré ce mois</p>
+                                <p id="dash-income" class="money text-sm font-bold truncate">0</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/15 px-3 py-2">
+                                <p class="text-[10.5px] text-white/75">Dépensé ce mois</p>
+                                <p id="dash-expense" class="money text-sm font-bold truncate">0</p>
+                            </div>
                         </div>
+                        <span id="dashboard-currency-badge" class="hidden"></span>
+                        <p id="dash-global-balance" class="hidden"></p>
                     </div>
                 </div>
 
-                <!-- Tuiles colorées -->
+                <!-- 2. Ce que je peux dépenser -->
+                <div id="dash-perday-card" class="card p-4">
+                    <p class="text-[13px] font-bold">Aujourd'hui, tu peux dépenser</p>
+                    <div class="flex items-end justify-between gap-2 mt-1">
+                        <p id="dash-perday" class="money text-[28px] leading-tight font-extrabold truncate">—</p>
+                        <span id="dash-perday-status" class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+                    </div>
+                    <p id="dash-perday-foot" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+                </div>
+
+                <!-- 3. Noter -->
                 <div class="grid grid-cols-2 gap-3">
-                    <div class="tile tile-blue">
-                        <p class="tile-label">Revenus</p>
-                        <p id="dash-income" class="tile-value money">0 FCFA</p>
-                        <p class="tile-foot">ce mois</p>
-                    </div>
-                    <div class="tile tile-pink">
-                        <p class="tile-label">Dépenses</p>
-                        <p id="dash-expense" class="tile-value money">0 FCFA</p>
-                        <p class="tile-foot">ce mois</p>
-                    </div>
-                    <button data-goto-tab="forecast" class="tile tile-mint text-left">
-                        <p class="tile-label">Reste par jour</p>
-                        <p id="dash-perday" class="tile-value money">—</p>
-                        <p id="dash-perday-foot" class="tile-foot">jusqu'à la fin du mois</p>
+                    <button id="quick-expense" class="tile tile-pink text-left !min-h-[84px]">
+                        <p class="text-2xl font-extrabold leading-none">−</p>
+                        <p class="text-sm font-bold">J'ai dépensé</p>
                     </button>
-                    <button data-goto-tab="budgets" class="tile tile-violet text-left">
-                        <p class="tile-label">Budget restant</p>
-                        <p id="dash-budget-left" class="tile-value money">—</p>
-                        <p id="dash-budget-left-foot" class="tile-foot">fixe un budget</p>
+                    <button id="quick-income" class="tile tile-mint text-left !min-h-[84px]">
+                        <p class="text-2xl font-extrabold leading-none">+</p>
+                        <p class="text-sm font-bold">J'ai reçu</p>
                     </button>
                 </div>
 
-                <!-- Trophées -->
-                <button id="dash-trophies" class="card w-full p-4 text-left">
-                    <div class="flex items-center justify-between mb-2">
-                        <h2 class="text-sm font-bold">🏆 Mes trophées</h2>
-                        <span id="dash-trophy-count" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">0 / 0</span>
-                    </div>
-                    <div class="xp-bar"><div id="dash-xp-fill" class="xp-fill" style="width:0%"></div></div>
-                    <p id="dash-xp-text" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5"></p>
-                    <div id="dash-badges-row" class="flex gap-2 mt-3 overflow-x-auto no-scrollbar"></div>
-                </button>
+                <!-- 4. Conseils -->
+                <div class="card p-4">
+                    <h2 class="text-sm font-bold">💡 Mes conseils</h2>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">Ce que Bedou te recommande, d'après tes chiffres.</p>
+                    <div id="dash-advice" class="space-y-2"></div>
+                </div>
 
-                <!-- Évolution sur 6 mois -->
+                <!-- 5. À payer bientôt -->
+                <div id="dash-upcoming-card" class="card p-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-bold">📅 À payer ce mois</h2>
+                        <button data-goto-tab="forecast" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Mes fixes</button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">Tes dépenses fixes pas encore payées. Appuie sur « Payé » quand c'est fait.</p>
+                    <div id="dash-upcoming" class="space-y-2"></div>
+                </div>
+
+                <!-- 6. Dernières opérations -->
                 <div class="card p-4">
                     <div class="flex items-center justify-between mb-1">
-                        <h2 class="text-sm font-bold">Évolution sur 6 mois</h2>
-                        <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
-                            <span class="flex items-center gap-1"><i class="legend-dot" style="background:#6366F1"></i>Dépenses</span>
-                            <span class="flex items-center gap-1"><i class="legend-dot" style="background:#FB923C"></i>Revenus</span>
-                        </div>
-                    </div>
-                    <div id="trend-chart" class="w-full"></div>
-                </div>
-
-                <!-- Aperçu Budget Mensuel Global -->
-                <div id="dash-budget-card" class="card p-4">
-                    <div class="flex items-center justify-between mb-2">
-                        <div class="flex items-center gap-2">
-                            <span class="text-sm font-bold">Budget mensuel</span>
-                            <span id="dash-budget-alert-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">Dépassé !</span>
-                        </div>
-                        <button data-goto-tab="budgets" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Gérer</button>
-                    </div>
-                    <div id="dash-budget-content"></div>
-                </div>
-
-                <!-- Répartition des dépenses par catégorie -->
-                <div class="card p-4">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-sm font-bold">Où va ton argent</h2>
-                        <span id="chart-total-label" class="text-xs font-medium text-slate-500 dark:text-slate-400">Ce mois</span>
-                    </div>
-                    <div id="chart-container" class="flex flex-col items-center gap-4">
-                        <div id="svg-donut-wrapper" class="relative w-48 h-48 shrink-0 flex items-center justify-center"></div>
-                        <div id="chart-legend" class="w-full space-y-2.5 text-xs"></div>
-                    </div>
-                </div>
-
-                <!-- Dernières transactions -->
-                <div class="card p-4">
-                    <div class="flex items-center justify-between mb-2">
-                        <h2 class="text-sm font-bold">Opérations récentes</h2>
+                        <h2 class="text-sm font-bold">🧾 Mes dernières opérations</h2>
                         <button data-goto-tab="transactions" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Tout voir</button>
                     </div>
                     <div id="dash-recent-list" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
                 </div>
+
+                <!-- 7. Trophées (discret) -->
+                <button id="dash-trophies" class="card w-full px-4 py-3 text-left flex items-center gap-3">
+                    <span class="text-2xl">🏆</span>
+                    <span class="flex-1 min-w-0">
+                        <span class="flex items-center justify-between text-xs font-bold"><span id="dash-level">Niveau 1</span><span id="dash-trophy-count" class="text-emerald-600 dark:text-emerald-400">0 / 0</span></span>
+                        <span class="block xp-bar mt-1.5"><span id="dash-xp-fill" class="block xp-fill" style="width:0%"></span></span>
+                        <span id="dash-xp-text" class="block text-[10.5px] text-slate-500 dark:text-slate-400 mt-1"></span>
+                    </span>
+                    <span id="dash-badges-row" class="hidden"></span>
+                </button>
             </section>
 
             <!-- ================= VUE 2 : TRANSACTIONS ================= -->
@@ -416,8 +403,8 @@
             <!-- ================= VUE 5 : PRÉVISIONS ================= -->
             <section id="view-forecast" class="view-section hidden space-y-4">
                 <div>
-                    <h2 class="text-lg font-extrabold">Prévisions</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Où tu vas finir ce mois-ci, et ce qui t'attend le mois prochain.</p>
+                    <h2 class="text-lg font-extrabold">Prévisions et analyse</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Comment tu vas finir le mois, où part ton argent, et ce qui t'attend le mois prochain.</p>
                 </div>
 
                 <!-- Fin du mois en cours -->
@@ -446,6 +433,43 @@
                 <div id="fc-alerts-card" class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm space-y-2">
                     <h3 class="text-sm font-bold">À surveiller</h3>
                     <div id="fc-alerts" class="space-y-2"></div>
+                </div>
+
+                <!-- Où va ton argent -->
+                <div class="card p-4">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-sm font-bold">Où va ton argent</h3>
+                        <span id="chart-total-label" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Tes dépenses du mois choisi en haut, par catégorie.</p>
+                    <div id="chart-container" class="flex flex-col items-center gap-4">
+                        <div id="svg-donut-wrapper" class="relative w-48 h-48 shrink-0 flex items-center justify-center"></div>
+                        <div id="chart-legend" class="w-full space-y-2.5 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Évolution sur 6 mois -->
+                <div class="card p-4">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-sm font-bold">Évolution sur 6 mois</h3>
+                        <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+                            <span class="flex items-center gap-1"><i class="legend-dot" style="background:#6366F1"></i>Dépenses</span>
+                            <span class="flex items-center gap-1"><i class="legend-dot" style="background:#FB923C"></i>Rentrées</span>
+                        </div>
+                    </div>
+                    <div id="trend-chart" class="w-full"></div>
+                </div>
+
+                <!-- Budget mensuel -->
+                <div id="dash-budget-card" class="card p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold">Mon plafond du mois</span>
+                            <span id="dash-budget-alert-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">Dépassé !</span>
+                        </div>
+                        <button data-goto-tab="budgets" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Régler</button>
+                    </div>
+                    <div id="dash-budget-content"></div>
                 </div>
 
                 <!-- Mois prochain -->
@@ -487,6 +511,12 @@
             <!-- ================= VUE 4 : PARAMÈTRES & SAUVEGARDE ================= -->
             <section id="view-settings" class="view-section hidden space-y-4">
                 <h2 class="text-lg font-extrabold">Paramètres & Données</h2>
+
+                <div class="card p-4 space-y-2">
+                    <h3 class="text-sm font-bold">🧭 Mon départ</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Tes soldes de départ (espèces, Mobile Money, banque), tes rentrées fixes et tes dépenses fixes.</p>
+                    <button data-open-setup class="w-full py-3 rounded-2xl btn-brand text-white text-xs font-bold">Configurer mon départ</button>
+                </div>
 
                 <!-- Devise -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm space-y-3">
@@ -635,10 +665,10 @@
                     <!-- Sélecteur Type Dépense / Revenu -->
                     <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl">
                         <button type="button" id="type-btn-expense" class="py-2.5 rounded-xl text-xs font-bold bg-rose-500 text-white shadow-sm transition-all">
-                            Dépense (-)
+                            − Dépense
                         </button>
                         <button type="button" id="type-btn-income" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition-all">
-                            Revenu (+)
+                            + Rentrée d'argent
                         </button>
                     </div>
                     <input type="hidden" id="tx-type" value="expense">
@@ -808,6 +838,65 @@
             </div>
         </div>
 
+        <!-- ================= ASSISTANT DE DÉMARRAGE ================= -->
+        <div id="setup" class="fixed inset-0 z-[55] hidden bg-slate-50 dark:bg-slate-950 overflow-y-auto">
+            <div class="max-w-lg mx-auto min-h-full flex flex-col p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <div id="setup-dots" class="flex gap-1.5"></div>
+                    <button id="setup-skip" class="text-xs font-semibold text-slate-500">Passer</button>
+                </div>
+
+                <!-- Étape 0 : bienvenue -->
+                <div data-step="0" class="setup-step flex-1 flex flex-col justify-center text-center">
+                    <img src="icons/icon-512.png" alt="" class="w-28 h-28 mx-auto rounded-[32px] shadow-xl shadow-emerald-500/20">
+                    <h2 class="text-2xl font-extrabold mt-6">Bienvenue dans Bedou Magique</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">On va régler ton bedou en 3 petites étapes :<br><strong>1.</strong> l'argent que tu as aujourd'hui<br><strong>2.</strong> l'argent qui rentre chaque mois<br><strong>3.</strong> tes dépenses fixes (loyer…)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Ensuite, tu notes juste tes dépenses au quotidien. Bedou fait les calculs et te conseille.</p>
+                </div>
+
+                <!-- Étape 1 : soldes -->
+                <div data-step="1" class="setup-step hidden flex-1">
+                    <h2 class="text-xl font-extrabold">💼 Combien as-tu aujourd'hui ?</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Mets 0 ou laisse vide si tu n'as rien à un endroit. Une estimation suffit.</p>
+                    <div class="space-y-3">
+                        <label class="card p-4 flex items-center gap-3"><span class="text-2xl">💵</span><span class="flex-1"><span class="block text-sm font-bold">Espèces</span><span class="block text-[11px] text-slate-500">Dans ton bedou, ta poche</span></span><input id="ob-cash" type="number" inputmode="numeric" min="0" placeholder="0" class="w-32 text-right text-base font-extrabold bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500"></label>
+                        <label class="card p-4 flex items-center gap-3"><span class="text-2xl">📱</span><span class="flex-1"><span class="block text-sm font-bold">Mobile Money</span><span class="block text-[11px] text-slate-500">Wave, Orange, MTN, Moov…</span></span><input id="ob-momo" type="number" inputmode="numeric" min="0" placeholder="0" class="w-32 text-right text-base font-extrabold bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500"></label>
+                        <label class="card p-4 flex items-center gap-3"><span class="text-2xl">🏦</span><span class="flex-1"><span class="block text-sm font-bold">Banque</span><span class="block text-[11px] text-slate-500">Compte courant</span></span><input id="ob-bank" type="number" inputmode="numeric" min="0" placeholder="0" class="w-32 text-right text-base font-extrabold bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500"></label>
+                    </div>
+                    <p class="text-sm font-bold mt-4 text-right">Total : <span id="ob-total" class="money text-emerald-600 dark:text-emerald-400">0</span></p>
+                </div>
+
+                <!-- Étape 2 : rentrées fixes -->
+                <div data-step="2" class="setup-step hidden flex-1">
+                    <h2 class="text-xl font-extrabold">💰 L'argent qui rentre chaque mois</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Salaire, loyer que tu perçois, pension, aide régulière… Indique le jour où il arrive.</p>
+                    <div id="setup-income-list" class="space-y-2.5"></div>
+                    <button type="button" data-add-row="income" class="mt-3 w-full py-3 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-500">+ Ajouter une autre rentrée</button>
+                </div>
+
+                <!-- Étape 3 : dépenses fixes -->
+                <div data-step="3" class="setup-step hidden flex-1">
+                    <h2 class="text-xl font-extrabold">🏠 Tes dépenses fixes chaque mois</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-3">Ce que tu paies tous les mois. Touche une idée pour l'ajouter, puis mets le montant.</p>
+                    <div id="setup-chips" class="flex flex-wrap gap-2 mb-3"></div>
+                    <div id="setup-expense-list" class="space-y-2.5"></div>
+                    <button type="button" data-add-row="expense" class="mt-3 w-full py-3 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-500">+ Ajouter une autre dépense fixe</button>
+                </div>
+
+                <!-- Étape 4 : bilan -->
+                <div data-step="4" class="setup-step hidden flex-1">
+                    <h2 class="text-xl font-extrabold">✨ Voilà ton bedou</h2>
+                    <div id="setup-summary" class="space-y-2.5 mt-4"></div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-4 leading-relaxed">Maintenant, chaque fois que tu dépenses ou que tu reçois de l'argent, appuie sur <strong>« J'ai dépensé »</strong> ou <strong>« J'ai reçu »</strong> sur l'accueil. Bedou s'occupe du reste. Tu pourras tout modifier plus tard dans Réglages.</p>
+                </div>
+
+                <div class="flex gap-2.5 pt-5 pb-[env(safe-area-inset-bottom)]">
+                    <button id="setup-back" class="hidden flex-1 py-3.5 rounded-2xl bg-white dark:bg-slate-800 text-sm font-bold">Retour</button>
+                    <button id="setup-next" class="flex-[2] py-3.5 rounded-2xl btn-brand text-white text-sm font-bold">Commencer</button>
+                </div>
+            </div>
+        </div>
+
         <!-- ================= MODALE CONFIRMATION PERSONNALISÉE (Sans confirm() natif) ================= -->
         <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
@@ -837,10 +926,14 @@
             { id: 'alimentation', name: 'Alimentation', icon: '🍔', color: '#f97316', type: 'expense' },
             { id: 'transport',    name: 'Transport',    icon: '🚕', color: '#3b82f6', type: 'expense' },
             { id: 'logement',     name: 'Logement',     icon: '🏠', color: '#8b5cf6', type: 'expense' },
-            { id: 'sante',        name: 'Santé',        icon: '💊', color: '#ef4444', type: 'expense' },
-            { id: 'loisirs',      name: 'Loisirs',      icon: '🎬', color: '#ec4899', type: 'expense' },
             { id: 'factures',     name: 'Factures',     icon: '⚡', color: '#eab308', type: 'expense' },
-            { id: 'salaire',      name: 'Salaire/Gain', icon: '💰', color: '#10b981', type: 'income'  },
+            { id: 'sante',        name: 'Santé',        icon: '💊', color: '#ef4444', type: 'expense' },
+            { id: 'telephone',    name: 'Crédit & Internet', icon: '📶', color: '#0ea5e9', type: 'expense' },
+            { id: 'famille',      name: 'Famille & dons', icon: '🤝', color: '#14b8a6', type: 'expense' },
+            { id: 'education',    name: 'Scolarité',    icon: '🎓', color: '#6366f1', type: 'expense' },
+            { id: 'loisirs',      name: 'Loisirs',      icon: '🎬', color: '#ec4899', type: 'expense' },
+            { id: 'imprevu',      name: 'Imprévus',     icon: '🧯', color: '#e11d48', type: 'expense' },
+            { id: 'salaire',      name: 'Salaire / Gain', icon: '💰', color: '#10b981', type: 'income'  },
             { id: 'autre',        name: 'Autre',        icon: '📦', color: '#64748b', type: 'both'    }
         ];
 
@@ -1196,6 +1289,8 @@
 
         function switchTab(tabName) {
             state.activeTab = tabName;
+            const fab = document.getElementById('fab-add-tx');
+            if (fab) fab.style.display = tabName === 'dashboard' ? 'none' : '';
             document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
             const activeSec = document.getElementById(`view-${tabName}`);
             if (activeSec) activeSec.classList.remove('hidden');
@@ -1240,25 +1335,12 @@
             });
 
             document.getElementById('dashboard-currency-badge').textContent = state.settings.currency;
-            countUp(document.getElementById('dash-balance'), monthBalance);
             document.getElementById('dash-global-balance').textContent = `Solde cumulé total : ${formatMoney(globalBalance)}`;
             document.getElementById('dash-income').textContent = formatMoney(monthIncome);
             document.getElementById('dash-expense').textContent = formatMoney(monthExpense);
 
-            // Tuile « reste par jour » : seulement pour le mois en cours
-            const perDayEl = document.getElementById('dash-perday'), perDayFoot = document.getElementById('dash-perday-foot');
-            if (state.selectedMonth === localISODate().slice(0, 7)) {
-                const f = computeForecast();
-                if (f.basis === 'none') { perDayEl.textContent = '—'; perDayFoot.textContent = 'ajoute ton salaire'; }
-                else { perDayEl.textContent = formatMoney(Math.max(0, f.perDay)); perDayFoot.textContent = `${f.daysLeft} jour${f.daysLeft > 1 ? 's' : ''} restant${f.daysLeft > 1 ? 's' : ''}`; }
-            } else { perDayEl.textContent = '—'; perDayFoot.textContent = 'mois en cours seulement'; }
-
-            // Tuile « budget restant »
-            const gb = Number(state.budgets.global || 0);
-            document.getElementById('dash-budget-left').textContent = gb > 0 ? formatMoney(gb - monthExpense) : '—';
-            document.getElementById('dash-budget-left-foot').textContent = gb > 0 ? `sur ${formatMoney(gb)}` : 'fixe un budget';
-
             renderTrendChart();
+            renderHome();
 
             // Rendu barre de progression budget global
             renderDashboardBudget(monthExpense);
@@ -1588,8 +1670,13 @@
             const txs = state.transactions.filter(t => t.date && t.date.startsWith(ym));
             const used = new Set();
             const recStatus = (state.recurring || []).map(rec => {
-                const match = findRecurringMatch(rec, txs, used);
+                let match = findRecurringMatch(rec, txs, used);
                 if (match) used.add(match.id);
+                // Échéance passée avant le solde de départ : déjà incluse dans ce solde.
+                const op = state.settings && state.settings.opening;
+                if (!match && op && op.date && ym === op.date.slice(0, 7) && rec.day < Number(op.date.slice(8, 10))) {
+                    match = { id: null, amount: 0, beforeStart: true };
+                }
                 return { rec, match };
             });
             const variable = txs.filter(t => !used.has(t.id));
@@ -1646,7 +1733,9 @@
             else expectedVariableMonth = dayOfMonth > 0 ? variableSpentNow / elapsedRatio : variableSpentNow;
             const variableStillToCome = Math.max(0, expectedVariableMonth - variableSpentNow);
 
-            const endOfMonthBalance = realIncome + pendingIncome - realExpense - pendingExpense - variableStillToCome;
+            const endOfMonthBalance = (state.settings.opening && state.settings.opening.date)
+                ? currentBalance() + pendingIncome - pendingExpense - variableStillToCome
+                : realIncome + pendingIncome - realExpense - pendingExpense - variableStillToCome;
 
             // Reste à dépenser par jour : l'argent du mois encore libre, une fois les fixes payés.
             let available = realIncome + pendingIncome - realExpense - pendingExpense;
@@ -1657,6 +1746,11 @@
                 basis = 'budget';
             } else if (realIncome + pendingIncome === 0) {
                 basis = 'none';
+            }
+            if (state.settings.opening && state.settings.opening.date) {
+                // Base la plus juste : l'argent réellement disponible + rentrées fixes attendues − fixes à payer
+                available = currentBalance() + pendingIncome - pendingExpense;
+                basis = 'balance';
             }
             const perDay = available / daysLeft;
 
@@ -1716,11 +1810,11 @@
                 perDayEl.textContent = '—';
                 set('fc-per-day-hint', 'Ajoute ton salaire dans « Revenus et dépenses fixes » ci-dessous, ou un budget global, pour connaître ton reste par jour.');
             } else {
-                perDayEl.textContent = formatMoney(Math.max(0, f.perDay));
+                perDayEl.textContent = formatMoney(Math.max(0, Math.floor(f.perDay)));
                 perDayEl.className = `text-3xl font-extrabold tracking-tight my-1 truncate ${f.perDay < 0 ? 'text-rose-400' : ''}`;
                 set('fc-per-day-hint', f.perDay < 0
                     ? `Tu as déjà dépassé de ${formatMoney(-f.perDay * f.daysLeft)} ce que le mois te permet.`
-                    : (f.basis === 'budget' ? 'Calculé sur ton budget global, après les dépenses fixes à venir.' : 'Calculé sur tes revenus du mois, après les dépenses fixes à venir.'));
+                    : (f.basis === 'balance' ? 'Calculé sur ton argent disponible, après les dépenses fixes à venir.' : f.basis === 'budget' ? 'Calculé sur ton budget global, après les dépenses fixes à venir.' : 'Calculé sur tes revenus du mois, après les dépenses fixes à venir.'));
             }
 
             const endEl = document.getElementById('fc-cur-end');
@@ -2074,6 +2168,266 @@
             requestAnimationFrame(step);
         }
 
+        // --- 7e. ARGENT DISPONIBLE, CONSEILS, ASSISTANT DE DÉMARRAGE ---
+        function openingTotal() {
+            const o = state.settings.opening || {};
+            return (Number(o.cash) || 0) + (Number(o.momo) || 0) + (Number(o.bank) || 0);
+        }
+
+        // Argent réellement disponible : soldes de départ + opérations notées depuis.
+        function currentBalance() {
+            const o = state.settings.opening;
+            const sign = t => (t.type === 'income' ? 1 : -1) * Number(t.amount);
+            if (!o || !o.date) return state.transactions.reduce((s, t) => s + sign(t), 0);
+            return openingTotal() + state.transactions
+                .filter(t => t.date > o.date || (t.date === o.date && (t.createdAt || 0) >= (o.at || 0)))
+                .reduce((s, t) => s + sign(t), 0);
+        }
+
+        function adviceList(f) {
+            const out = [];
+            const recs = state.recurring || [];
+            if (!state.settings.onboarded && recs.length === 0) {
+                out.push({ tone: 'info', icon: '👋', text: 'Configure ton départ (tes soldes, ton salaire, ton loyer) pour que Bedou puisse calculer pour toi.', action: 'setup' });
+                return out;
+            }
+            if (f.basis !== 'none' && f.perDay < 0) {
+                out.push({ tone: 'bad', icon: '🛑', text: `Stop : tu as déjà dépensé ${formatMoney(-f.perDay * f.daysLeft)} de plus que ce que ton mois permet. Jusqu'à ta prochaine rentrée, ne fais que l'indispensable (manger, transport).` });
+            } else if (f.endOfMonthBalance < 0 && (f.basis === 'income' || f.basis === 'balance')) {
+                out.push({ tone: 'bad', icon: '⚠️', text: `À ce rythme, tu finis le mois à ${formatMoney(f.endOfMonthBalance)}. Réduis tes dépenses courantes dès maintenant.` });
+            }
+            // Catégories qui dérapent, avec un plafond journalier concret
+            const { avg } = variableExpenseAverages(f.curYm);
+            const elapsed = f.dayOfMonth / daysInMonth(f.curYm);
+            const curByCat = {};
+            f.cur.variable.filter(t => t.type === 'expense').forEach(t => { curByCat[t.category] = (curByCat[t.category] || 0) + Number(t.amount); });
+            Object.entries(curByCat).sort((a, b) => b[1] - a[1]).forEach(([k, spent]) => {
+                const ref = avg[k]; const c = getCategoryMeta(k);
+                if (f.dayOfMonth >= 5 && ref && spent / elapsed > ref * 1.2 && spent / elapsed - ref > 1000) {
+                    const left = Math.max(0, ref - spent);
+                    out.push({ tone: 'warn', icon: '🐢', text: left > 0
+                        ? `Ralentis sur ${c.icon} ${c.name} : ${formatMoney(spent)} déjà dépensés, d'habitude ${formatMoney(ref)} sur tout le mois. Vise ${formatMoney(left / f.daysLeft)} par jour maximum.`
+                        : `${c.icon} ${c.name} : tu as déjà dépassé ton habitude du mois (${formatMoney(ref)}). Évite d'en rajouter jusqu'à la fin du mois.` });
+                }
+            });
+            // Plafonds par catégorie
+            Object.entries(state.budgets.categories || {}).forEach(([k, limit]) => {
+                const spent = (curByCat[k] || 0) + f.cur.recStatus.filter(s => s.match && s.rec.category === k).reduce((a, s) => a + Number(s.match.amount), 0);
+                const c = getCategoryMeta(k);
+                if (spent > limit) out.push({ tone: 'bad', icon: '🚫', text: `Plafond ${c.icon} ${c.name} dépassé (${formatMoney(spent)} sur ${formatMoney(limit)}). Plus de dépense dans cette catégorie ce mois-ci.` });
+            });
+            // Imprévus
+            const imprevu = curByCat.imprevu || 0;
+            const monthIncome = f.realIncome + f.pendingIncome;
+            if (imprevu > 0 && monthIncome > 0 && imprevu > monthIncome * 0.08) {
+                out.push({ tone: 'warn', icon: '🧯', text: `Les imprévus t'ont coûté ${formatMoney(imprevu)} ce mois. Prévois une réserve d'environ ${formatMoney(Math.round(imprevu / 1000) * 1000)} par mois pour ne plus être pris de court.` });
+            }
+            // Fixes qui arrivent dans les 7 jours
+            const soon = f.pending.filter(s => s.rec.type === 'expense' && s.rec.day >= f.dayOfMonth && s.rec.day - f.dayOfMonth <= 7);
+            if (soon.length) {
+                const total = soon.reduce((a, s) => a + s.rec.amount, 0);
+                out.push({ tone: 'info', icon: '📅', text: `Garde ${formatMoney(total)} de côté : ${soon.map(s => `${s.rec.title} le ${s.rec.day}`).join(', ')}.` });
+            }
+            // Plus gros poste si pas encore d'historique
+            if (f.monthsUsed === 0) {
+                const top = Object.entries(curByCat).sort((a, b) => b[1] - a[1])[0];
+                const totalVar = Object.values(curByCat).reduce((a, b) => a + b, 0);
+                if (top && totalVar > 0 && top[1] / totalVar > 0.35) {
+                    const c = getCategoryMeta(top[0]);
+                    out.push({ tone: 'info', icon: '📊', text: `${c.icon} ${c.name} représente ${Math.round(top[1] / totalVar * 100)} % de tes dépenses courantes ce mois. C'est là que tu peux économiser le plus.` });
+                }
+            }
+            if (!out.some(a => a.tone === 'bad' || a.tone === 'warn')) {
+                out.unshift({ tone: 'good', icon: '✅', text: f.endOfMonthBalance > 0 && (f.basis === 'income' || f.basis === 'balance')
+                    ? `Tu es dans les clous. À ce rythme, il te restera environ ${formatMoney(f.endOfMonthBalance)} à la fin du mois : mets-en une partie de côté dès ta prochaine rentrée.`
+                    : 'Tout va bien pour l\'instant. Continue de noter chaque dépense, même petite : c\'est ce qui rend les conseils justes.' });
+            }
+            return out.slice(0, 4);
+        }
+
+        function renderHome() {
+            { const fab = document.getElementById('fab-add-tx'); if (fab) fab.style.display = state.activeTab === 'dashboard' ? 'none' : ''; }
+            const f = computeForecast();
+            const bal = currentBalance();
+            countUp(document.getElementById('dash-balance'), bal);
+            const o = state.settings.opening;
+            document.getElementById('dash-balance-hint').textContent = o && o.date
+                ? `Espèces + Mobile Money + Banque, avec tes opérations depuis le ${new Date(o.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`
+                : 'Total de tes rentrées moins tes dépenses notées';
+
+            // Ce que je peux dépenser aujourd'hui
+            const pd = document.getElementById('dash-perday'), st = document.getElementById('dash-perday-status'), ft = document.getElementById('dash-perday-foot');
+            if (f.basis === 'none') {
+                pd.textContent = '—'; st.textContent = ''; st.className = 'hidden';
+                ft.textContent = 'Indique tes soldes ou ton salaire (Réglages > Configurer mon départ) pour le savoir.';
+            } else {
+                pd.textContent = formatMoney(Math.max(0, Math.floor(f.perDay)));
+                const ok = f.perDay > 0 && f.endOfMonthBalance >= 0, tight = f.perDay > 0 && !ok;
+                st.textContent = f.perDay <= 0 ? 'Stop' : (tight ? 'Serré' : 'OK');
+                st.className = `shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full ${f.perDay <= 0 ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300' : (tight ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300')}`;
+                ft.textContent = `par jour pendant les ${f.daysLeft} jour${f.daysLeft > 1 ? 's' : ''} qui restent, une fois tes dépenses fixes payées.`;
+            }
+
+            // Conseils
+            const tones = { bad: 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200', warn: 'bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200', good: 'bg-green-50 dark:bg-green-950/30 text-green-800 dark:text-green-200', info: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200' };
+            document.getElementById('dash-advice').innerHTML = adviceList(f).map(a => `
+                <div class="flex gap-2.5 p-3 rounded-2xl text-xs leading-relaxed ${tones[a.tone]}">
+                    <span class="text-base leading-none">${a.icon}</span>
+                    <span class="flex-1">${escapeHTML(a.text)}${a.action === 'setup' ? '<br><button data-open-setup class="mt-2 px-3 py-1.5 rounded-xl btn-brand text-white font-bold">Configurer maintenant</button>' : ''}</span>
+                </div>`).join('');
+
+            // À payer ce mois
+            const pend = f.pending.filter(s => s.rec.type === 'expense').sort((a, b) => a.rec.day - b.rec.day);
+            const upCard = document.getElementById('dash-upcoming-card');
+            upCard.classList.toggle('hidden', (state.recurring || []).filter(r => r.type === 'expense').length === 0);
+            document.getElementById('dash-upcoming').innerHTML = pend.length === 0
+                ? '<p class="text-xs text-green-700 dark:text-green-300 font-semibold">✓ Toutes tes dépenses fixes du mois sont payées.</p>'
+                : pend.map(s => { const c = getCategoryMeta(s.rec.category); const late = s.rec.day < f.dayOfMonth; return `
+                <div data-rec-id="${escapeHTML(s.rec.id)}" class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:${c.color}22">${c.icon}</span>
+                    <span class="flex-1 min-w-0"><span class="block text-xs font-bold truncate">${escapeHTML(s.rec.title)}</span><span class="block text-[11px] ${late ? 'text-rose-600 font-semibold' : 'text-slate-500 dark:text-slate-400'}">${late ? 'en retard · ' : ''}le ${s.rec.day} · ${formatMoney(s.rec.amount)}</span></span>
+                    <button data-rec-action="record" class="shrink-0 px-3 py-1.5 rounded-xl btn-brand text-white text-[11px] font-bold">Payé ✓</button>
+                </div>`; }).join('');
+        }
+
+        // --- Assistant de démarrage ---
+        const SETUP_CHIPS = [
+            { t: 'Loyer', c: 'logement', d: 5 }, { t: 'Électricité (CIE)', c: 'factures', d: 15 }, { t: 'Eau (SODECI)', c: 'factures', d: 15 },
+            { t: 'Internet / crédit', c: 'telephone', d: 1 }, { t: 'Transport', c: 'transport', d: 1 }, { t: 'Tontine', c: 'autre', d: 10 },
+            { t: 'Scolarité', c: 'education', d: 5 }, { t: 'Aide à la famille', c: 'famille', d: 5 }, { t: 'Crédit / prêt', c: 'factures', d: 5 },
+            { t: 'Abonnement TV', c: 'loisirs', d: 1 }
+        ];
+        let setupStep = 0;
+
+        function setupRow(type, r = {}) {
+            const cats = CATEGORIES.filter(c => type === 'income' ? (c.type !== 'expense') : (c.type !== 'income'));
+            return `<div class="setup-row card p-3 space-y-2" data-type="${type}">
+                <div class="flex gap-2">
+                    <input data-f="title" type="text" value="${escapeHTML(r.title || '')}" placeholder="${type === 'income' ? 'Ex : Salaire' : 'Ex : Loyer'}" class="flex-1 min-w-0 text-sm font-semibold bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="button" data-del-row class="w-9 shrink-0 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+                </div>
+                <div class="flex gap-2">
+                    <input data-f="amount" type="number" inputmode="numeric" min="0" value="${r.amount || ''}" placeholder="Montant" class="flex-1 min-w-0 text-sm font-extrabold bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label class="flex items-center gap-1 text-[11px] text-slate-500 shrink-0">le <input data-f="day" type="number" inputmode="numeric" min="1" max="31" value="${r.day || ''}" placeholder="jour" class="w-16 text-sm font-bold bg-slate-100 dark:bg-slate-800 rounded-xl px-2 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500"></label>
+                </div>
+                <select data-f="category" class="w-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 outline-none">${cats.map(c => `<option value="${c.id}" ${c.id === (r.category || (type === 'income' ? 'salaire' : 'logement')) ? 'selected' : ''}>${c.icon} ${c.name}</option>`).join('')}</select>
+            </div>`;
+        }
+
+        function readSetupRows(type) {
+            return [...document.querySelectorAll(`#setup .setup-row[data-type="${type}"]`)].map(row => ({
+                id: row.dataset.id || newId('rec'), type,
+                title: row.querySelector('[data-f=title]').value,
+                amount: parseFloat(row.querySelector('[data-f=amount]').value),
+                day: parseInt(row.querySelector('[data-f=day]').value, 10) || 1,
+                category: row.querySelector('[data-f=category]').value
+            }));
+        }
+
+        function openSetup() {
+            const o = state.settings.opening || {};
+            ['cash', 'momo', 'bank'].forEach(k => { document.getElementById('ob-' + k).value = o[k] || ''; });
+            const recs = state.recurring || [];
+            const inc = recs.filter(r => r.type === 'income'), exp = recs.filter(r => r.type === 'expense');
+            document.getElementById('setup-income-list').innerHTML = (inc.length ? inc : [{ title: 'Salaire', category: 'salaire' }]).map(r => setupRow('income', r)).join('');
+            document.getElementById('setup-expense-list').innerHTML = (exp.length ? exp : [{ title: 'Loyer', category: 'logement' }]).map(r => setupRow('expense', r)).join('');
+            document.getElementById('setup-chips').innerHTML = SETUP_CHIPS.map((c, i) => `<button type="button" data-chip="${i}" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 text-xs font-semibold shadow-sm">+ ${escapeHTML(c.t)}</button>`).join('');
+            updateOpeningTotal();
+            showSetupStep(0);
+            document.getElementById('setup').classList.remove('hidden');
+        }
+
+        function updateOpeningTotal() {
+            const t = ['cash', 'momo', 'bank'].reduce((s, k) => s + (parseFloat(document.getElementById('ob-' + k).value) || 0), 0);
+            document.getElementById('ob-total').textContent = formatMoney(t);
+        }
+
+        function showSetupStep(n) {
+            setupStep = n;
+            document.querySelectorAll('#setup .setup-step').forEach(el => el.classList.toggle('hidden', Number(el.dataset.step) !== n));
+            document.getElementById('setup-dots').innerHTML = [0, 1, 2, 3, 4].map(i => `<span class="h-1.5 rounded-full ${i <= n ? 'bg-emerald-500 w-6' : 'bg-slate-300 dark:bg-slate-700 w-3'}"></span>`).join('');
+            document.getElementById('setup-back').classList.toggle('hidden', n === 0);
+            document.getElementById('setup-next').textContent = n === 0 ? 'Commencer' : (n === 4 ? 'C\'est parti !' : 'Suivant');
+            if (n === 4) renderSetupSummary();
+            document.getElementById('setup').scrollTop = 0;
+        }
+
+        function renderSetupSummary() {
+            const inc = sanitizeRecurring(readSetupRows('income')), exp = sanitizeRecurring(readSetupRows('expense'));
+            const totalInc = inc.reduce((s, r) => s + r.amount, 0), totalExp = exp.reduce((s, r) => s + r.amount, 0);
+            const free = totalInc - totalExp;
+            const ob = ['cash', 'momo', 'bank'].reduce((s, k) => s + (parseFloat(document.getElementById('ob-' + k).value) || 0), 0);
+            const line = (icon, label, val, cls = '') => `<div class="card p-4 flex items-center justify-between gap-3"><span class="text-sm font-semibold">${icon} ${label}</span><span class="money text-sm font-extrabold ${cls}">${val}</span></div>`;
+            document.getElementById('setup-summary').innerHTML =
+                line('💼', 'Ton argent aujourd\'hui', formatMoney(ob)) +
+                line('💰', `Rentrées fixes (${inc.length})`, '+' + formatMoney(totalInc), 'text-green-600 dark:text-green-400') +
+                line('🏠', `Dépenses fixes (${exp.length})`, '−' + formatMoney(totalExp), 'text-rose-600 dark:text-rose-400') +
+                `<div class="hero-card text-white p-4"><div class="relative"><p class="text-xs text-white/80">Il te reste pour vivre chaque mois</p><p class="money text-2xl font-extrabold">${formatMoney(free)}</p><p class="text-xs text-white/80 mt-1">soit environ <strong>${formatMoney(Math.max(0, Math.floor(free / 30)))}</strong> par jour pour manger, te déplacer et le reste.</p></div></div>`;
+        }
+
+        async function finishSetup() {
+            const inc = sanitizeRecurring(readSetupRows('income')), exp = sanitizeRecurring(readSetupRows('expense'));
+            const opening = { date: localISODate(), at: Date.now() };
+            ['cash', 'momo', 'bank'].forEach(k => { opening[k] = Math.max(0, parseFloat(document.getElementById('ob-' + k).value) || 0); });
+            const newSettings = { ...state.settings, opening, onboarded: true };
+            const list = inc.concat(exp);
+            const saved = await commit({
+                idbWork: (tx) => {
+                    const kv = tx.objectStore('kv_store');
+                    kv.put({ key: 'settings', value: newSettings });
+                    kv.put({ key: 'recurring', value: list });
+                },
+                applyState: () => { state.settings = newSettings; state.recurring = list; }
+            });
+            if (!saved) return;
+            document.getElementById('setup').classList.add('hidden');
+            state.selectedMonth = localISODate().slice(0, 7);
+            switchTab('dashboard');
+            showToast('Ton bedou est prêt ! Note ta première dépense.');
+        }
+
+        async function skipSetup() {
+            const newSettings = { ...state.settings, onboarded: true };
+            await commit({ isDataChange: false, idbWork: (tx) => tx.objectStore('kv_store').put({ key: 'settings', value: newSettings }), applyState: () => { state.settings = newSettings; } });
+            document.getElementById('setup').classList.add('hidden');
+            renderAll();
+        }
+
+        function bindSetup() {
+            document.getElementById('setup-next').addEventListener('click', () => { if (setupStep < 4) showSetupStep(setupStep + 1); else finishSetup(); });
+            document.getElementById('setup-back').addEventListener('click', () => showSetupStep(Math.max(0, setupStep - 1)));
+            document.getElementById('setup-skip').addEventListener('click', skipSetup);
+            ['cash', 'momo', 'bank'].forEach(k => document.getElementById('ob-' + k).addEventListener('input', updateOpeningTotal));
+            const setupEl = document.getElementById('setup');
+            setupEl.addEventListener('click', (e) => {
+                const add = e.target.closest('[data-add-row]');
+                if (add) { const type = add.dataset.addRow; document.getElementById(`setup-${type}-list`).insertAdjacentHTML('beforeend', setupRow(type)); return; }
+                const del = e.target.closest('[data-del-row]');
+                if (del) { del.closest('.setup-row').remove(); return; }
+                const chip = e.target.closest('[data-chip]');
+                if (chip) {
+                    const c = SETUP_CHIPS[Number(chip.dataset.chip)];
+                    const list = document.getElementById('setup-expense-list');
+                    // Remplace une ligne vide plutôt que d'en ajouter une
+                    const empty = [...list.querySelectorAll('.setup-row')].find(r => !r.querySelector('[data-f=amount]').value && (!r.querySelector('[data-f=title]').value || r.querySelector('[data-f=title]').value === c.t));
+                    if (empty) empty.remove();
+                    list.insertAdjacentHTML('beforeend', setupRow('expense', { title: c.t, category: c.c, day: c.d }));
+                    list.lastElementChild.querySelector('[data-f=amount]').focus();
+                    chip.classList.add('opacity-40');
+                }
+            });
+            // Boutons « Configurer » ailleurs dans l'app
+            document.addEventListener('click', (e) => { if (e.target.closest('[data-open-setup]')) openSetup(); });
+            // Accueil : saisie rapide et « Payé »
+            document.getElementById('quick-expense').addEventListener('click', () => openNewTransactionModal('expense'));
+            document.getElementById('quick-income').addEventListener('click', () => openNewTransactionModal('income'));
+            document.getElementById('dash-upcoming').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-rec-action="record"]');
+                const id = btn && btn.closest('[data-rec-id]')?.dataset.recId;
+                if (id) recordRecurring(id);
+            });
+        }
+
         // --- 8. AJOUT / MODIFICATION / SUPPRESSION DE TRANSACTION ---
         function populateCategorySelectors() {
             // Select filtre
@@ -2123,15 +2477,16 @@
             }
         }
 
-        function openNewTransactionModal() {
-            document.getElementById('tx-modal-title').textContent = 'Nouvelle opération';
+        function openNewTransactionModal(kind) {
+            const type = kind === 'income' ? 'income' : 'expense';
+            document.getElementById('tx-modal-title').textContent = type === 'income' ? 'J\'ai reçu de l\'argent' : 'J\'ai dépensé';
             document.getElementById('tx-id').value = '';
             document.getElementById('tx-amount').value = '';
             document.getElementById('tx-title').value = '';
             document.getElementById('tx-note').value = '';
             document.getElementById('tx-date').value = localISODate();
-            setModalTxType('expense');
-            selectModalCategory('alimentation');
+            selectModalCategory(type === 'income' ? 'salaire' : 'alimentation');
+            setModalTxType(type);
             document.getElementById('tx-modal').classList.remove('hidden');
             setTimeout(() => document.getElementById('tx-amount').focus(), 100);
         }
@@ -2388,6 +2743,11 @@
                             importedSettings = {};
                             if (typeof s.currency === 'string' && document.querySelector(`#setting-currency option[value="${CSS.escape(s.currency)}"]`)) importedSettings.currency = s.currency;
                             if (s.theme === 'dark' || s.theme === 'light') importedSettings.theme = s.theme;
+                            if (s.opening && typeof s.opening === 'object' && isValidISODate(s.opening.date)) {
+                                importedSettings.opening = { date: s.opening.date, at: Number(s.opening.at) || 0 };
+                                ['cash', 'momo', 'bank'].forEach(k => { const v = Number(s.opening[k]); importedSettings.opening[k] = isFinite(v) && v > 0 ? v : 0; });
+                            }
+                            if (s.onboarded === true) importedSettings.onboarded = true;
                         }
                     }
                 } else if (name.endsWith('.csv')) {
@@ -2573,6 +2933,8 @@
                 if (row) openCategoryBudgetModal(row.dataset.budgetCat);
             });
 
+            bindSetup();
+
             // Trophées
             document.getElementById('dash-trophies').addEventListener('click', () => document.getElementById('trophy-modal').classList.remove('hidden'));
             document.getElementById('btn-close-trophy').addEventListener('click', () => document.getElementById('trophy-modal').classList.add('hidden'));
@@ -2642,7 +3004,7 @@
             });
 
             // Bouton FAB ajout
-            document.getElementById('fab-add-tx').addEventListener('click', openNewTransactionModal);
+            document.getElementById('fab-add-tx').addEventListener('click', () => openNewTransactionModal('expense'));
             document.getElementById('btn-close-tx-modal').addEventListener('click', () => {
                 document.getElementById('tx-modal').classList.add('hidden');
             });
@@ -2809,8 +3171,10 @@
                         const kv = tx.objectStore('kv_store');
                         kv.put({ key: 'budgets', value: emptyBudgets });
                         kv.put({ key: 'recurring', value: [] });
+                        kv.put({ key: 'settings', value: { ...state.settings, opening: null, onboarded: false } });
                     },
                     applyState: () => {
+                        state.settings = { ...state.settings, opening: null, onboarded: false };
                         state.transactions = [];
                         state.budgets = emptyBudgets;
                         state.recurring = [];
@@ -2826,6 +3190,7 @@
                 state.selectedMonth = localISODate().slice(0, 7);
                 switchTab('dashboard');
                 showToast('App réinitialisée : tu repars de zéro');
+                if (!window.__noOnboarding) openSetup();
             });
         }
 
@@ -2845,6 +3210,7 @@
             gameReady = true;
             renderAll();
             requestPersistentStorage();
+            if (!state.settings.onboarded && state.transactions.length === 0 && (state.recurring || []).length === 0 && !window.__noOnboarding) openSetup();
         });
     </script>
 </body>

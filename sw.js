@@ -1,6 +1,6 @@
 // Service worker de Bedou Magique : garde l'app en cache pour qu'elle s'ouvre sans réseau.
 // À chaque nouvelle version publiée, augmenter CACHE_VERSION.
-const CACHE_VERSION = 'bedou-magique-v7';
+const CACHE_VERSION = 'bedou-magique-v8';
 const APP_FILES = [
   './',
   './index.html',
