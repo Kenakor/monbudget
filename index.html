@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#10b981" id="theme-color-meta">
+    <meta name="theme-color" content="#F3F5FC" id="theme-color-meta">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -59,6 +59,112 @@
         .pb-safe {
             padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
         }
+        /* ================= SKIN BEDOU MAGIQUE ================= */
+        :root { --brand1:#5B5FEF; --brand2:#8B7CF6; --ink:#171C36; }
+        body { background:#F3F5FC; }
+        .dark body { background:#0D1126; }
+        #app { background:transparent !important; box-shadow:none !important; }
+        .money { font-variant-numeric: tabular-nums; letter-spacing:-0.02em; }
+
+        /* En-tête fondu dans le fond */
+        #app > header { background:rgba(243,245,252,.85) !important; border-bottom:0 !important; }
+        .dark #app > header { background:rgba(13,17,38,.85) !important; }
+
+        /* Cartes : plus de bordures, ombre douce teintée */
+        #app main .rounded-3xl.border, .card {
+            border-color:transparent !important; background:#fff; border-radius:24px;
+            box-shadow:0 1px 2px rgba(23,28,54,.04), 0 10px 30px -14px rgba(76,81,191,.28) !important;
+        }
+        .dark #app main .rounded-3xl.border, .dark .card { background:#171C36; box-shadow:0 10px 30px -18px rgba(0,0,0,.6) !important; }
+
+        /* Carte héros dégradée avec halos */
+        .hero-card { position:relative; overflow:hidden; border-radius:28px;
+            background:linear-gradient(135deg,#4F46E5 0%,#6366F1 40%,#8B5CF6 100%);
+            box-shadow:0 20px 40px -18px rgba(79,70,229,.65); }
+        .hero-orb { position:absolute; border-radius:9999px; filter:blur(2px); pointer-events:none; }
+        .hero-orb-1 { width:220px; height:220px; right:-70px; top:-90px; background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%); }
+        .hero-orb-2 { width:180px; height:180px; left:-60px; bottom:-100px; background:radial-gradient(circle,rgba(244,114,182,.55),rgba(244,114,182,0) 70%); }
+        .glass-pill { font-size:12px; font-weight:700; padding:6px 12px; border-radius:9999px; background:rgba(255,255,255,.16); backdrop-filter:blur(6px); }
+
+        /* Tuiles colorées */
+        .tile { position:relative; overflow:hidden; border-radius:22px; padding:14px 14px 12px; color:#fff; min-height:104px; display:flex; flex-direction:column; justify-content:space-between; transition:transform .15s ease; }
+        .tile:active { transform:scale(.97); }
+        .tile::after { content:''; position:absolute; width:120px; height:120px; right:-40px; top:-50px; border-radius:9999px; background:rgba(255,255,255,.18); }
+        .tile-blue { background:linear-gradient(135deg,#3B82F6,#6366F1); box-shadow:0 12px 24px -14px rgba(59,130,246,.8); }
+        .tile-pink { background:linear-gradient(135deg,#F472B6,#E11D74); box-shadow:0 12px 24px -14px rgba(225,29,116,.7); }
+        .tile-mint { background:linear-gradient(135deg,#34D399,#0EA5A4); box-shadow:0 12px 24px -14px rgba(16,185,129,.8); }
+        .tile-violet { background:linear-gradient(135deg,#A78BFA,#7C3AED); box-shadow:0 12px 24px -14px rgba(124,58,237,.7); }
+        .tile-label { font-size:11px; font-weight:600; opacity:.85; }
+        .tile-value { font-size:18px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .tile-foot { font-size:10.5px; opacity:.8; }
+
+        .legend-dot { display:inline-block; width:8px; height:8px; border-radius:9999px; }
+
+        /* Barre d'XP */
+        .xp-bar { height:10px; border-radius:9999px; background:#EAEDF8; overflow:hidden; }
+        .dark .xp-bar { background:#232946; }
+        .xp-fill { height:100%; border-radius:9999px; background:linear-gradient(90deg,#F59E0B,#F472B6,#8B5CF6); transition:width .8s cubic-bezier(.2,.8,.2,1); }
+        .badge-chip { flex:none; width:46px; height:46px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:22px; background:linear-gradient(135deg,#FEF3C7,#FBCFE8); }
+        .badge-chip.locked { background:#EAEDF8; filter:grayscale(1); opacity:.45; }
+        .dark .badge-chip.locked { background:#232946; }
+        .badge-card { border-radius:18px; padding:12px 8px; text-align:center; background:#fff; box-shadow:0 8px 20px -14px rgba(76,81,191,.35); }
+        .dark .badge-card { background:#171C36; }
+        .badge-card.locked .badge-icon { filter:grayscale(1); opacity:.35; }
+        .badge-icon { font-size:30px; line-height:1; }
+
+        /* Boutons de marque */
+        .btn-brand { background:linear-gradient(135deg,#5B5FEF,#8B5CF6); }
+        #app .bg-emerald-600 { background-image:linear-gradient(135deg,#5B5FEF,#8B5CF6); }
+
+        /* Bouton + flottant */
+        #fab-add-tx { border-radius:9999px !important; width:60px !important; height:60px !important; bottom:88px !important;
+            background:linear-gradient(135deg,#5B5FEF,#A855F7) !important; box-shadow:0 14px 28px -10px rgba(91,95,239,.8) !important; }
+
+        /* Barre de navigation flottante */
+        #app > nav { left:12px !important; right:12px !important; bottom:calc(10px + env(safe-area-inset-bottom)) !important; border:0 !important; border-radius:24px;
+            background:rgba(255,255,255,.92) !important; box-shadow:0 12px 32px -12px rgba(23,28,54,.3); padding:6px !important; }
+        @media (min-width:536px){ #app > nav { left:0 !important; right:0 !important; } }
+        .dark #app > nav { background:rgba(23,28,54,.92) !important; }
+        .nav-btn { border-radius:18px !important; transition:background .2s ease, color .2s ease; }
+        .nav-btn.font-bold { background:#EEF0FF; }
+        .dark .nav-btn.font-bold { background:rgba(99,102,241,.18); }
+        .pb-safe { padding-bottom:calc(7.5rem + env(safe-area-inset-bottom)) !important; }
+
+        /* Lignes d'opérations */
+        [data-tx-id] { border:0 !important; box-shadow:0 6px 18px -14px rgba(76,81,191,.45) !important; border-radius:20px !important; }
+        #dash-recent-list [data-tx-id] { box-shadow:none !important; background:transparent !important; border-radius:0 !important; padding-left:0; padding-right:0; }
+        [data-tx-id] > div > div:first-child { border-radius:16px !important; }
+
+        /* Barres de progression arrondies et dégradées */
+        #app .bg-emerald-500.h-full, #app .h-full.bg-emerald-500 { background:linear-gradient(90deg,#6366F1,#8B5CF6); }
+        #app .h-full.bg-amber-500 { background:linear-gradient(90deg,#F59E0B,#F97316); }
+        #app .h-full.bg-rose-500 { background:linear-gradient(90deg,#F43F5E,#E11D74); }
+
+        /* Modales */
+        #app .fixed.inset-0 > div { border:0 !important; }
+
+        /* Célébration */
+        #celebrate.show { display:flex; }
+        .celebrate-card { position:relative; width:280px; text-align:center; padding:24px 20px; border-radius:28px; background:#fff; box-shadow:0 30px 60px -20px rgba(23,28,54,.5); animation:pop .5s cubic-bezier(.2,1.4,.4,1); }
+        .dark .celebrate-card { background:#171C36; }
+        @keyframes pop { from { transform:scale(.6); opacity:0; } to { transform:scale(1); opacity:1; } }
+        .confetto { position:absolute; top:-12px; width:8px; height:14px; border-radius:2px; animation:fall linear forwards; }
+        @keyframes fall { to { transform:translateY(110vh) rotate(720deg); } }
+
+        /* Apparition en cascade des cartes */
+        .view-section > * { animation:rise .45s cubic-bezier(.2,.8,.2,1) both; }
+        .view-section > *:nth-child(2){animation-delay:.04s} .view-section > *:nth-child(3){animation-delay:.08s}
+        .view-section > *:nth-child(4){animation-delay:.12s} .view-section > *:nth-child(5){animation-delay:.16s}
+        .view-section > *:nth-child(6){animation-delay:.2s} .view-section > *:nth-child(n+7){animation-delay:.24s}
+        @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+        .trend-line { stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1.1s ease-out forwards; }
+        @keyframes draw { to { stroke-dashoffset:0; } }
+        .donut-svg { animation:spinIn .8s cubic-bezier(.2,.8,.2,1); }
+        @keyframes spinIn { from { transform:rotate(-120deg) scale(.85); opacity:0; } to { transform:none; opacity:1; } }
+        @media (prefers-reduced-motion: reduce) {
+            .view-section > *, .trend-line, .donut-svg, .celebrate-card, .confetto { animation:none !important; stroke-dashoffset:0; }
+            .xp-fill { transition:none; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
@@ -68,13 +174,13 @@
 
         <!-- En-tête supérieur fixe -->
         <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <img src="icons/icon-192.png" alt="" width="36" height="36" class="w-9 h-9 rounded-xl shadow-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <img src="icons/icon-192.png" alt="" width="36" height="36" class="w-10 h-10 rounded-2xl shadow-md shadow-emerald-500/20">
                 <div>
                     <h1 class="font-bold text-base leading-tight tracking-tight">Bedou Magique</h1>
-                    <div class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>100% Hors Ligne</span>
+                    <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse shrink-0"></span>
+                        <span class="truncate">Porte-monnaie malin</span>
                     </div>
                 </div>
             </div>
@@ -134,82 +240,103 @@
             </div>
 
             <!-- ================= VUE 1 : TABLEAU DE BORD ================= -->
-            <section id="view-dashboard" class="view-section space-y-5">
+            <section id="view-dashboard" class="view-section space-y-4">
 
-                <!-- Carte Principale Solde & Flux -->
-                <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 dark:from-emerald-900/40 dark:via-slate-900 dark:to-slate-900 text-white p-5 shadow-lg border border-slate-800/60">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-medium text-slate-300 uppercase tracking-wider">Solde du mois</span>
-                        <span id="dashboard-currency-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-300">FCFA (XOF)</span>
-                    </div>
-                    <div id="dash-balance" class="text-3xl font-extrabold tracking-tight my-1 truncate">0 FCFA</div>
-                    <p id="dash-global-balance" class="text-xs text-slate-400 mb-4">Solde cumulé total : 0 FCFA</p>
-
-                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
-                        <div class="bg-white/5 rounded-2xl p-3 flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
-                                </svg>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-[11px] text-slate-300">Revenus</p>
-                                <p id="dash-income" class="text-sm font-bold text-emerald-400 truncate">0 FCFA</p>
-                            </div>
+                <!-- Carte héros : solde du mois -->
+                <div class="hero-card text-white p-5">
+                    <div class="hero-orb hero-orb-1"></div><div class="hero-orb hero-orb-2"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[12px] font-semibold text-white/75">Solde du mois</span>
+                            <span id="dashboard-currency-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15">FCFA</span>
                         </div>
-
-                        <div class="bg-white/5 rounded-2xl p-3 flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18" />
-                                </svg>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-[11px] text-slate-300">Dépenses</p>
-                                <p id="dash-expense" class="text-sm font-bold text-rose-400 truncate">0 FCFA</p>
-                            </div>
+                        <div id="dash-balance" class="money text-[34px] leading-tight font-extrabold tracking-tight mt-1 truncate">0 FCFA</div>
+                        <p id="dash-global-balance" class="text-xs text-white/70">Solde cumulé total : 0 FCFA</p>
+                        <div class="flex items-center gap-2 mt-4">
+                            <span id="dash-streak" class="glass-pill">🔥 0 jour</span>
+                            <span id="dash-level" class="glass-pill">⭐ Niveau 1</span>
                         </div>
                     </div>
                 </div>
 
+                <!-- Tuiles colorées -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="tile tile-blue">
+                        <p class="tile-label">Revenus</p>
+                        <p id="dash-income" class="tile-value money">0 FCFA</p>
+                        <p class="tile-foot">ce mois</p>
+                    </div>
+                    <div class="tile tile-pink">
+                        <p class="tile-label">Dépenses</p>
+                        <p id="dash-expense" class="tile-value money">0 FCFA</p>
+                        <p class="tile-foot">ce mois</p>
+                    </div>
+                    <button data-goto-tab="forecast" class="tile tile-mint text-left">
+                        <p class="tile-label">Reste par jour</p>
+                        <p id="dash-perday" class="tile-value money">—</p>
+                        <p id="dash-perday-foot" class="tile-foot">jusqu'à la fin du mois</p>
+                    </button>
+                    <button data-goto-tab="budgets" class="tile tile-violet text-left">
+                        <p class="tile-label">Budget restant</p>
+                        <p id="dash-budget-left" class="tile-value money">—</p>
+                        <p id="dash-budget-left-foot" class="tile-foot">fixe un budget</p>
+                    </button>
+                </div>
+
+                <!-- Trophées -->
+                <button id="dash-trophies" class="card w-full p-4 text-left">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-sm font-bold">🏆 Mes trophées</h2>
+                        <span id="dash-trophy-count" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">0 / 0</span>
+                    </div>
+                    <div class="xp-bar"><div id="dash-xp-fill" class="xp-fill" style="width:0%"></div></div>
+                    <p id="dash-xp-text" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5"></p>
+                    <div id="dash-badges-row" class="flex gap-2 mt-3 overflow-x-auto no-scrollbar"></div>
+                </button>
+
+                <!-- Évolution sur 6 mois -->
+                <div class="card p-4">
+                    <div class="flex items-center justify-between mb-1">
+                        <h2 class="text-sm font-bold">Évolution sur 6 mois</h2>
+                        <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+                            <span class="flex items-center gap-1"><i class="legend-dot" style="background:#6366F1"></i>Dépenses</span>
+                            <span class="flex items-center gap-1"><i class="legend-dot" style="background:#FB923C"></i>Revenus</span>
+                        </div>
+                    </div>
+                    <div id="trend-chart" class="w-full"></div>
+                </div>
+
                 <!-- Aperçu Budget Mensuel Global -->
-                <div id="dash-budget-card" class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm">
+                <div id="dash-budget-card" class="card p-4">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-2">
                             <span class="text-sm font-bold">Budget mensuel</span>
                             <span id="dash-budget-alert-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">Dépassé !</span>
                         </div>
-                        <button data-goto-tab="budgets" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Gérer</button>
+                        <button data-goto-tab="budgets" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Gérer</button>
                     </div>
-                    <div id="dash-budget-content">
-                        <!-- Rempli dynamiquement -->
-                    </div>
+                    <div id="dash-budget-content"></div>
                 </div>
 
-                <!-- Graphique SVG Pur : Répartition des dépenses par catégorie -->
-                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm">
+                <!-- Répartition des dépenses par catégorie -->
+                <div class="card p-4">
                     <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-sm font-bold">Dépenses par catégorie</h2>
+                        <h2 class="text-sm font-bold">Où va ton argent</h2>
                         <span id="chart-total-label" class="text-xs font-medium text-slate-500 dark:text-slate-400">Ce mois</span>
                     </div>
-
-                    <div id="chart-container" class="flex flex-col sm:flex-row items-center gap-4">
-                        <!-- Donut SVG généré par JS -->
-                        <div id="svg-donut-wrapper" class="relative w-44 h-44 shrink-0 flex items-center justify-center"></div>
-                        <!-- Légende -->
-                        <div id="chart-legend" class="w-full space-y-2 text-xs"></div>
+                    <div id="chart-container" class="flex flex-col items-center gap-4">
+                        <div id="svg-donut-wrapper" class="relative w-48 h-48 shrink-0 flex items-center justify-center"></div>
+                        <div id="chart-legend" class="w-full space-y-2.5 text-xs"></div>
                     </div>
                 </div>
 
                 <!-- Dernières transactions -->
-                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
+                <div class="card p-4">
+                    <div class="flex items-center justify-between mb-2">
                         <h2 class="text-sm font-bold">Opérations récentes</h2>
-                        <button data-goto-tab="transactions" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Tout voir</button>
+                        <button data-goto-tab="transactions" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Tout voir</button>
                     </div>
-                    <div id="dash-recent-list" class="space-y-2.5">
-                        <!-- Liste injectée par JS -->
-                    </div>
+                    <div id="dash-recent-list" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
                 </div>
             </section>
 
@@ -328,9 +455,9 @@
                         <span id="fc-next-basis" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 p-2.5">
+                        <div class="rounded-2xl bg-green-50 dark:bg-green-950/40 p-2.5">
                             <p class="text-[10px] text-slate-500 dark:text-slate-400">Revenus</p>
-                            <p id="fc-next-inc" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 truncate"></p>
+                            <p id="fc-next-inc" class="text-xs font-extrabold text-green-600 dark:text-green-400 truncate"></p>
                         </div>
                         <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/40 p-2.5">
                             <p class="text-[10px] text-slate-500 dark:text-slate-400">Dépenses</p>
@@ -642,6 +769,42 @@
                     <button id="reset-cancel-btn" type="button" class="flex-1 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Annuler</button>
                     <button id="reset-ok-btn" type="button" disabled class="flex-1 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-bold disabled:opacity-40">Tout effacer</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- ================= MODALE TROPHÉES ================= -->
+        <div id="trophy-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
+            <div class="bg-slate-50 dark:bg-slate-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base font-extrabold">🏆 Trophées</h3>
+                    <button id="btn-close-trophy" class="w-8 h-8 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center text-slate-500">✕</button>
+                </div>
+                <div class="hero-card text-white p-4 mb-4">
+                    <div class="hero-orb hero-orb-1"></div>
+                    <div class="relative flex items-center justify-between">
+                        <div>
+                            <p id="tm-level" class="text-lg font-extrabold">Niveau 1</p>
+                            <p id="tm-xp" class="text-xs text-white/75"></p>
+                        </div>
+                        <div class="text-right">
+                            <p id="tm-streak" class="text-lg font-extrabold">🔥 0</p>
+                            <p id="tm-best" class="text-xs text-white/75"></p>
+                        </div>
+                    </div>
+                </div>
+                <div id="tm-grid" class="grid grid-cols-3 gap-2.5"></div>
+            </div>
+        </div>
+
+        <!-- Célébration de trophée -->
+        <div id="celebrate" class="fixed inset-0 z-[60] hidden items-center justify-center pointer-events-none">
+            <div id="confetti" class="absolute inset-0 overflow-hidden"></div>
+            <div class="celebrate-card pointer-events-auto">
+                <div id="cel-icon" class="text-5xl mb-2">🏆</div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">Trophée débloqué</p>
+                <p id="cel-title" class="text-lg font-extrabold mt-0.5"></p>
+                <p id="cel-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+                <button id="cel-ok" class="mt-4 w-full py-2.5 rounded-2xl btn-brand text-white text-xs font-bold">Génial !</button>
             </div>
         </div>
 
@@ -1024,10 +1187,10 @@
             const meta = document.getElementById('theme-color-meta');
             if (theme === 'dark') {
                 html.classList.add('dark');
-                meta.setAttribute('content', '#020617');
+                meta.setAttribute('content', '#0D1126');
             } else {
                 html.classList.remove('dark');
-                meta.setAttribute('content', '#10b981');
+                meta.setAttribute('content', '#F3F5FC');
             }
         }
 
@@ -1077,10 +1240,25 @@
             });
 
             document.getElementById('dashboard-currency-badge').textContent = state.settings.currency;
-            document.getElementById('dash-balance').textContent = formatMoney(monthBalance);
+            countUp(document.getElementById('dash-balance'), monthBalance);
             document.getElementById('dash-global-balance').textContent = `Solde cumulé total : ${formatMoney(globalBalance)}`;
-            document.getElementById('dash-income').textContent = `+${formatMoney(monthIncome)}`;
-            document.getElementById('dash-expense').textContent = `-${formatMoney(monthExpense)}`;
+            document.getElementById('dash-income').textContent = formatMoney(monthIncome);
+            document.getElementById('dash-expense').textContent = formatMoney(monthExpense);
+
+            // Tuile « reste par jour » : seulement pour le mois en cours
+            const perDayEl = document.getElementById('dash-perday'), perDayFoot = document.getElementById('dash-perday-foot');
+            if (state.selectedMonth === localISODate().slice(0, 7)) {
+                const f = computeForecast();
+                if (f.basis === 'none') { perDayEl.textContent = '—'; perDayFoot.textContent = 'ajoute ton salaire'; }
+                else { perDayEl.textContent = formatMoney(Math.max(0, f.perDay)); perDayFoot.textContent = `${f.daysLeft} jour${f.daysLeft > 1 ? 's' : ''} restant${f.daysLeft > 1 ? 's' : ''}`; }
+            } else { perDayEl.textContent = '—'; perDayFoot.textContent = 'mois en cours seulement'; }
+
+            // Tuile « budget restant »
+            const gb = Number(state.budgets.global || 0);
+            document.getElementById('dash-budget-left').textContent = gb > 0 ? formatMoney(gb - monthExpense) : '—';
+            document.getElementById('dash-budget-left-foot').textContent = gb > 0 ? `sur ${formatMoney(gb)}` : 'fixe un budget';
+
+            renderTrendChart();
 
             // Rendu barre de progression budget global
             renderDashboardBudget(monthExpense);
@@ -1181,34 +1359,39 @@
 
             const circlesSVG = sortedItems.map(item => {
                 const dashLength = (item.pct / 100) * circumference;
-                const strokeDasharray = `${dashLength} ${circumference - dashLength}`;
+                const gap = sortedItems.length > 1 ? Math.min(2.5, dashLength * 0.3) : 0;
+                const strokeDasharray = `${dashLength - gap} ${circumference - dashLength + gap}`;
                 const strokeDashoffset = -cumulativeOffset;
                 cumulativeOffset += dashLength;
-                return `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="${item.cat.color}" stroke-width="15"
+                return `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="${item.cat.color}" stroke-width="16" stroke-linecap="butt"
                             stroke-dasharray="${strokeDasharray}" stroke-dashoffset="${strokeDashoffset}"
                             transform="rotate(-90 60 60)" class="transition-all duration-500" />`;
             }).join('');
 
             wrapper.innerHTML = `
-                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                <svg viewBox="0 0 120 120" class="donut-svg w-full h-full">
                     ${circlesSVG}
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4">
-                    <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Total</span>
-                    <span class="text-xs font-extrabold truncate max-w-[90px]">${sortedItems.length} cat.</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Dépensé</span>
+                    <span class="money text-base font-extrabold truncate max-w-[120px]">${formatMoney(totalExpense)}</span>
+                    <span class="text-[10px] text-slate-400">${sortedItems.length} catégorie${sortedItems.length > 1 ? 's' : ''}</span>
                 </div>
             `;
 
             legend.innerHTML = sortedItems.map(item => `
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${item.cat.color}"></span>
-                        <span class="truncate font-medium">${item.cat.icon} ${item.cat.name}</span>
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0" style="background-color: ${item.cat.color}22">${item.cat.icon}</span>
+                            <span class="truncate font-semibold">${item.cat.name}</span>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="money font-bold">${formatMoney(item.amount)}</span>
+                            <span class="text-slate-400 ml-1">${Math.round(item.pct)}%</span>
+                        </div>
                     </div>
-                    <div class="text-right shrink-0">
-                        <span class="font-bold">${formatMoney(item.amount)}</span>
-                        <span class="text-slate-400 ml-1">(${Math.round(item.pct)}%)</span>
-                    </div>
+                    <div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full" style="width:${Math.max(2, item.pct)}%;background-color:${item.cat.color}"></div></div>
                 </div>
             `).join('');
         }
@@ -1218,7 +1401,7 @@
             const cat = getCategoryMeta(tx.category);
             const isIncome = tx.type === 'income';
             const sign = isIncome ? '+' : '-';
-            const amountClass = isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100';
+            const amountClass = isIncome ? 'text-green-600 dark:text-green-400' : 'text-slate-900 dark:text-slate-100';
             const dateFormatted = new Date(tx.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
 
             return `
@@ -1542,7 +1725,7 @@
 
             const endEl = document.getElementById('fc-cur-end');
             endEl.textContent = formatMoney(f.endOfMonthBalance);
-            endEl.className = `text-sm font-bold truncate ${f.endOfMonthBalance < 0 ? 'text-rose-300' : 'text-emerald-300'}`;
+            endEl.className = `text-sm font-bold truncate ${f.endOfMonthBalance < 0 ? 'text-rose-300' : 'text-green-300'}`;
             set('fc-cur-fixed', formatMoney(f.pendingExpense));
             set('fc-cur-detail', `Revenus du mois ${formatMoney(f.realIncome + f.pendingIncome)}${f.pendingIncome > 0 ? ` (dont ${formatMoney(f.pendingIncome)} à venir)` : ''} · déjà dépensé ${formatMoney(f.realExpense)} · dépenses courantes encore attendues d'ici la fin du mois ${formatMoney(f.variableStillToCome)}.`);
 
@@ -1566,7 +1749,7 @@
             const nb = f.nextIncome - f.nextExpense;
             const nbEl = document.getElementById('fc-next-bal');
             nbEl.textContent = formatMoney(nb);
-            nbEl.className = `text-xs font-extrabold truncate ${nb < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`;
+            nbEl.className = `text-xs font-extrabold truncate ${nb < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-green-600 dark:text-green-400'}`;
             const cats = Object.entries(f.catTotals).sort((a, b) => b[1] - a[1]);
             const max = cats.length ? cats[0][1] : 0;
             document.getElementById('fc-next-cats').innerHTML = cats.length === 0
@@ -1599,7 +1782,7 @@
                             </span>
                         </button>
                         ${done
-                            ? `<span class="shrink-0 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">✓ ${r.type === 'income' ? 'reçu' : 'payé'}</span>`
+                            ? `<span class="shrink-0 text-[11px] font-bold text-green-600 dark:text-green-400">✓ ${r.type === 'income' ? 'reçu' : 'payé'}</span>`
                             : `<button data-rec-action="record" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold btn-active">${r.type === 'income' ? 'Reçu' : 'Payé'} ✓</button>`}
                     </div>`;
                 }).join('');
@@ -1670,6 +1853,225 @@
                     category: CATEGORIES.some(c => c.id === r.category) ? r.category : 'autre'
                 };
             }).filter(Boolean);
+        }
+
+        // --- 7c. TROPHÉES, SÉRIES ET NIVEAUX ---
+        const LEVELS = [
+            { xp: 0, name: 'Débutant' }, { xp: 40, name: 'Apprenti' }, { xp: 120, name: 'Malin' },
+            { xp: 250, name: 'Stratège' }, { xp: 420, name: 'Expert' }, { xp: 620, name: 'Maître du bedou' },
+            { xp: 820, name: 'Légende' }
+        ];
+
+        function dayKey(ts) { return localISODate(new Date(ts)); }
+
+        // Série : jours consécutifs (jusqu'à aujourd'hui ou hier) où tu as noté au moins une opération.
+        function computeStreak() {
+            const days = new Set(state.transactions.filter(t => !String(t.id).startsWith('demo_')).map(t => dayKey(t.createdAt || Date.now())));
+            const d = new Date();
+            if (!days.has(localISODate(d))) d.setDate(d.getDate() - 1);
+            let current = 0;
+            while (days.has(localISODate(d))) { current++; d.setDate(d.getDate() - 1); }
+            const sorted = [...days].sort();
+            let best = 0, run = 0, prev = null;
+            sorted.forEach(k => {
+                const dt = new Date(k + 'T00:00:00');
+                run = (prev && (dt - prev) / 86400000 === 1) ? run + 1 : 1;
+                best = Math.max(best, run); prev = dt;
+            });
+            return { current, best, today: days.has(localISODate()) };
+        }
+
+        // Bilan des mois complets (avant le mois en cours)
+        function pastMonthsStats() {
+            const cur = localISODate().slice(0, 7);
+            const map = {};
+            state.transactions.forEach(t => {
+                const ym = (t.date || '').slice(0, 7);
+                if (!ym || ym >= cur) return;
+                map[ym] = map[ym] || { inc: 0, exp: 0 };
+                map[ym][t.type === 'income' ? 'inc' : 'exp'] += Number(t.amount);
+            });
+            return Object.keys(map).sort().map(ym => ({ ym, ...map[ym] }));
+        }
+
+        const BADGES = [
+            { id: 'premier', icon: '🌱', title: 'Premier pas', desc: 'Noter ta première opération', xp: 10, test: c => c.n >= 1 },
+            { id: 'dix', icon: '✍️', title: 'Bien parti', desc: 'Noter 10 opérations', xp: 20, test: c => c.n >= 10 },
+            { id: 'cent', icon: '💯', title: 'Centurion', desc: 'Noter 100 opérations', xp: 60, test: c => c.n >= 100 },
+            { id: 'serie3', icon: '🔥', title: 'Sur ta lancée', desc: '3 jours de suite', xp: 20, test: c => c.bestStreak >= 3 },
+            { id: 'serie7', icon: '⚡', title: 'Semaine parfaite', desc: '7 jours de suite', xp: 50, test: c => c.bestStreak >= 7 },
+            { id: 'serie30', icon: '👑', title: 'Mois de fer', desc: '30 jours de suite', xp: 150, test: c => c.bestStreak >= 30 },
+            { id: 'budget', icon: '🎯', title: 'Cap fixé', desc: 'Définir un budget mensuel', xp: 15, test: c => c.budget > 0 },
+            { id: 'plafonds', icon: '🧭', title: 'Stratège', desc: '3 plafonds par catégorie', xp: 25, test: c => c.caps >= 3 },
+            { id: 'fixes', icon: '📅', title: 'Organisé', desc: 'Déclarer 3 opérations fixes', xp: 30, test: c => c.recurring >= 3 },
+            { id: 'sauvegarde', icon: '🛡️', title: 'Prévoyant', desc: 'Faire une sauvegarde', xp: 20, test: c => c.exported },
+            { id: 'sousbudget', icon: '🏅', title: 'Sous contrôle', desc: 'Finir un mois sous ton budget', xp: 80, test: c => c.budget > 0 && c.months.some(m => m.exp > 0 && m.exp <= c.budget) },
+            { id: 'epargne10', icon: '💰', title: 'Épargnant', desc: 'Garder 10 % de tes revenus sur un mois', xp: 60, test: c => c.months.some(m => m.inc > 0 && (m.inc - m.exp) >= m.inc * 0.10) },
+            { id: 'epargne25', icon: '💎', title: 'Bedou en or', desc: 'Garder 25 % de tes revenus sur un mois', xp: 120, test: c => c.months.some(m => m.inc > 0 && (m.inc - m.exp) >= m.inc * 0.25) },
+            { id: 'jamaisrouge', icon: '🛟', title: 'Jamais dans le rouge', desc: '3 mois de suite avec un solde positif', xp: 100, test: c => {
+                let run = 0; return c.months.some(m => { run = (m.inc - m.exp > 0) ? run + 1 : 0; return run >= 3; });
+            } }
+        ];
+
+        function computeGame() {
+            const real = state.transactions.filter(t => !String(t.id).startsWith('demo_'));
+            const streak = computeStreak();
+            const ctx = {
+                n: real.length, bestStreak: streak.best, budget: Number(state.budgets.global || 0),
+                caps: Object.keys(state.budgets.categories || {}).length, recurring: (state.recurring || []).length,
+                exported: meta.lastExportAt > 0, months: pastMonthsStats()
+            };
+            const unlocked = BADGES.filter(b => { try { return b.test(ctx); } catch (e) { return false; } });
+            const xp = unlocked.reduce((s, b) => s + b.xp, 0) + Math.min(real.length, 100); // 1 XP par opération, plafonné à 100
+            let li = 0; LEVELS.forEach((l, i) => { if (xp >= l.xp) li = i; });
+            const next = LEVELS[li + 1];
+            return { streak, unlocked, xp, level: li + 1, levelName: LEVELS[li].name, next,
+                progress: next ? (xp - LEVELS[li].xp) / (next.xp - LEVELS[li].xp) : 1 };
+        }
+
+        function renderGame() {
+            const g = computeGame();
+            const unlockedIds = new Set(g.unlocked.map(b => b.id));
+            const s = g.streak.current;
+            document.getElementById('dash-streak').textContent = `🔥 ${s} jour${s > 1 ? 's' : ''}${g.streak.today || s === 0 ? '' : ' · note aujourd\'hui !'}`;
+            document.getElementById('dash-level').textContent = `⭐ Niv. ${g.level} · ${g.levelName}`;
+            document.getElementById('dash-trophy-count').textContent = `${g.unlocked.length} / ${BADGES.length}`;
+            document.getElementById('dash-xp-fill').style.width = `${Math.round(g.progress * 100)}%`;
+            document.getElementById('dash-xp-text').textContent = g.next
+                ? `${g.xp} XP · encore ${g.next.xp - g.xp} XP pour « ${g.next.name} »`
+                : `${g.xp} XP · niveau maximum atteint`;
+            const ordered = [...BADGES].sort((a, b) => unlockedIds.has(b.id) - unlockedIds.has(a.id));
+            document.getElementById('dash-badges-row').innerHTML = ordered.map(b =>
+                `<span class="badge-chip ${unlockedIds.has(b.id) ? '' : 'locked'}" title="${escapeHTML(b.title)}">${b.icon}</span>`).join('');
+
+            // Modale détaillée
+            document.getElementById('tm-level').textContent = `Niveau ${g.level} · ${g.levelName}`;
+            document.getElementById('tm-xp').textContent = g.next ? `${g.xp} XP sur ${g.next.xp}` : `${g.xp} XP`;
+            document.getElementById('tm-streak').textContent = `🔥 ${s}`;
+            document.getElementById('tm-best').textContent = `record : ${g.streak.best} jour${g.streak.best > 1 ? 's' : ''}`;
+            document.getElementById('tm-grid').innerHTML = BADGES.map(b => `
+                <div class="badge-card ${unlockedIds.has(b.id) ? '' : 'locked'}">
+                    <div class="badge-icon">${b.icon}</div>
+                    <p class="text-[11px] font-bold mt-1.5 leading-tight">${escapeHTML(b.title)}</p>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">${escapeHTML(b.desc)}</p>
+                    <p class="text-[10px] font-bold mt-1 ${unlockedIds.has(b.id) ? 'text-amber-500' : 'text-slate-400'}">${unlockedIds.has(b.id) ? '✓ ' : ''}+${b.xp} XP</p>
+                </div>`).join('');
+
+            checkNewBadges(g.unlocked);
+        }
+
+        let gameReady = false; // activé après le chargement des données
+        let celebrating = false;
+        async function checkNewBadges(unlocked) {
+            if (!gameReady || celebrating) return;
+            const ids = unlocked.map(b => b.id);
+            if (!Array.isArray(meta.badges)) {
+                // Première fois : on enregistre sans célébrer ce qui était déjà acquis.
+                meta.badges = ids;
+                await commit({ applyState: () => {}, isDataChange: false });
+                return;
+            }
+            const fresh = unlocked.filter(b => !meta.badges.includes(b.id));
+            if (fresh.length === 0) return;
+            meta.badges = meta.badges.concat(fresh.map(b => b.id));
+            await commit({ applyState: () => {}, isDataChange: false });
+            celebrate(fresh[0], fresh.length - 1);
+        }
+
+        function celebrate(b, others) {
+            if (window.__noCelebrate) return;
+            celebrating = true;
+            document.getElementById('cel-icon').textContent = b.icon;
+            document.getElementById('cel-title').textContent = b.title;
+            document.getElementById('cel-desc').textContent = `${b.desc} · +${b.xp} XP${others > 0 ? ` (et ${others} autre${others > 1 ? 's' : ''})` : ''}`;
+            const conf = document.getElementById('confetti');
+            const colors = ['#6366F1', '#F472B6', '#34D399', '#F59E0B', '#8B5CF6', '#3B82F6'];
+            conf.innerHTML = Array.from({ length: 60 }, (_, i) =>
+                `<i class="confetto" style="left:${Math.random() * 100}%;background:${colors[i % colors.length]};animation-duration:${1.6 + Math.random() * 1.6}s;animation-delay:${Math.random() * .4}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join('');
+            const el = document.getElementById('celebrate');
+            el.classList.add('show');
+            if (navigator.vibrate) { try { navigator.vibrate([30, 40, 30]); } catch (e) {} }
+            const close = () => { el.classList.remove('show'); conf.innerHTML = ''; celebrating = false; clearTimeout(t); };
+            const t = setTimeout(close, 5000);
+            document.getElementById('cel-ok').onclick = close;
+        }
+
+        // --- 7d. COURBE D'ÉVOLUTION SUR 6 MOIS ---
+        function smoothPath(pts) {
+            if (pts.length < 2) return '';
+            let d = `M${pts[0][0]},${pts[0][1]}`;
+            for (let i = 0; i < pts.length - 1; i++) {
+                const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+                const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+                const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+                d += ` C${c1x},${c1y} ${c2x},${c2y} ${p2[0]},${p2[1]}`;
+            }
+            return d;
+        }
+
+        function shortMoney(v) {
+            const a = Math.abs(v);
+            if (a >= 1e6) return (v / 1e6).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' M';
+            if (a >= 1e3) return Math.round(v / 1e3).toLocaleString('fr-FR') + ' k';
+            return Math.round(v).toLocaleString('fr-FR');
+        }
+
+        function renderTrendChart() {
+            const box = document.getElementById('trend-chart');
+            const months = [];
+            for (let i = 5; i >= 0; i--) months.push(shiftMonth(state.selectedMonth, -i));
+            const data = months.map(ym => {
+                let inc = 0, exp = 0;
+                state.transactions.forEach(t => { if (t.date && t.date.startsWith(ym)) { if (t.type === 'income') inc += Number(t.amount); else exp += Number(t.amount); } });
+                return { ym, inc, exp };
+            });
+            const max = Math.max(...data.map(d => Math.max(d.inc, d.exp)));
+            if (max <= 0) {
+                box.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 py-8 text-center">La courbe apparaîtra dès tes premières opérations.</p>`;
+                return;
+            }
+            const W = Math.max(280, box.clientWidth || 320), H = 170, padX = 14, top = 30, bottom = 28;
+            const x = i => padX + i * (W - 2 * padX) / 5;
+            const y = v => top + (1 - v / max) * (H - top - bottom);
+            const pe = data.map((d, i) => [x(i), y(d.exp)]);
+            const pi = data.map((d, i) => [x(i), y(d.inc)]);
+            const pathE = smoothPath(pe), pathI = smoothPath(pi);
+            const area = `${pathE} L${x(5)},${H - bottom} L${x(0)},${H - bottom} Z`;
+            const sel = data[5];
+            const lblX = Math.min(Math.max(x(5), 40), W - 40);
+            const dark = document.documentElement.classList.contains('dark');
+            const grid = dark ? '#232946' : '#EAEDF8', txt = dark ? '#9097B5' : '#6B7294';
+            box.innerHTML = `
+            <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Dépenses et revenus des 6 derniers mois">
+                <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366F1" stop-opacity=".35"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/></linearGradient></defs>
+                <line x1="${padX}" x2="${W - padX}" y1="${H - bottom}" y2="${H - bottom}" stroke="${grid}"/>
+                <line x1="${x(5)}" x2="${x(5)}" y1="${top - 4}" y2="${H - bottom}" stroke="#6366F1" stroke-dasharray="3 4" opacity=".5"/>
+                <path d="${area}" fill="url(#tg)"/>
+                <path class="trend-line" pathLength="1" d="${pathI}" fill="none" stroke="#FB923C" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="trend-line" pathLength="1" d="${pathE}" fill="none" stroke="#6366F1" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="${x(5)}" cy="${y(sel.exp)}" r="6" fill="#fff" stroke="#6366F1" stroke-width="3"/>
+                <circle cx="${x(5)}" cy="${y(sel.inc)}" r="4.5" fill="#fff" stroke="#FB923C" stroke-width="2.5"/>
+                <rect x="${lblX - 36}" y="2" width="72" height="20" rx="10" fill="#6366F1"/>
+                <text x="${lblX}" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">-${shortMoney(sel.exp)}</text>
+                ${data.map((d, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" font-weight="${i === 5 ? 800 : 500}" fill="${i === 5 ? '#6366F1' : txt}">${['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'][Number(d.ym.slice(5)) - 1]}</text>`).join('')}
+            </svg>`;
+        }
+
+        // Compteur animé pour le solde
+        const lastShown = {};
+        function countUp(el, value) {
+            const from = lastShown[el.id];
+            lastShown[el.id] = value;
+            if (from === undefined || from === value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                el.textContent = formatMoney(value); return;
+            }
+            const t0 = performance.now(), dur = 700;
+            const step = (t) => {
+                const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+                el.textContent = formatMoney(Math.round(from + (value - from) * e));
+                if (k < 1 && lastShown[el.id] === value) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
         }
 
         // --- 8. AJOUT / MODIFICATION / SUPPRESSION DE TRANSACTION ---
@@ -2141,6 +2543,7 @@
             renderTransactionsList();
             renderBudgetsView();
             renderForecast();
+            renderGame();
             renderBackupStatus();
             renderStorageStatus();
         }
@@ -2169,6 +2572,12 @@
                 const row = e.target.closest('[data-budget-cat]');
                 if (row) openCategoryBudgetModal(row.dataset.budgetCat);
             });
+
+            // Trophées
+            document.getElementById('dash-trophies').addEventListener('click', () => document.getElementById('trophy-modal').classList.remove('hidden'));
+            document.getElementById('btn-close-trophy').addEventListener('click', () => document.getElementById('trophy-modal').classList.add('hidden'));
+            let resizeTimer;
+            window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderTrendChart, 150); });
 
             // Prévisions : opérations fixes
             document.getElementById('btn-add-recurring').addEventListener('click', () => openRecurringModal(null));
@@ -2229,6 +2638,7 @@
                     applyState: () => { state.settings = newSettings; }
                 });
                 if (!saved) applyTheme(state.settings.theme);
+                renderTrendChart();
             });
 
             // Bouton FAB ajout
@@ -2406,6 +2816,7 @@
                         state.recurring = [];
                         meta.lastChangeAt = 0;
                         meta.lastExportAt = 0;
+                        meta.badges = [];
                     }
                 });
                 if (!saved) return;
@@ -2431,6 +2842,7 @@
                 showStorageError('Impossible de lire vos données enregistrées. Ne saisissez rien et ne videz pas les données de Chrome : fermez l\'app et rouvrez-la. Si le problème continue, importez votre dernière sauvegarde.');
             }
             applyTheme(state.settings.theme);
+            gameReady = true;
             renderAll();
             requestPersistentStorage();
         });
