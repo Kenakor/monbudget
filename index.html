@@ -252,6 +252,7 @@
                         </div>
                         <div id="dash-balance" class="money text-[34px] leading-tight font-extrabold tracking-tight mt-1 truncate">0 FCFA</div>
                         <p id="dash-balance-hint" class="text-[11px] text-white/70"></p>
+                        <div id="dash-pockets" class="hidden flex flex-wrap gap-1.5 mt-2 text-[11px] font-semibold"></div>
                         <div class="grid grid-cols-2 gap-2 mt-4">
                             <div class="rounded-2xl bg-white/15 px-3 py-2">
                                 <p class="text-[10.5px] text-white/75">Rentré ce mois</p>
@@ -289,11 +290,27 @@
                     </button>
                 </div>
 
+                <!-- 3 bis. Raccourcis -->
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 px-1">⚡ En un appui</p>
+                    <div id="dash-shortcuts" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1"></div>
+                </div>
+
                 <!-- 4. Conseils -->
                 <div class="card p-4">
                     <h2 class="text-sm font-bold">💡 Mes conseils</h2>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">Ce que Bedou te recommande, d'après tes chiffres.</p>
                     <div id="dash-advice" class="space-y-2"></div>
+                </div>
+
+                <!-- 4 bis. Bilan de la semaine (dimanche et lundi) -->
+                <div id="dash-week-card" class="hidden card p-4">
+                    <h2 class="text-sm font-bold">📊 Ton bilan de la semaine</h2>
+                    <div id="dash-week"></div>
+                    <div class="flex gap-2 mt-3">
+                        <button id="dash-week-backup" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">💾 Sauvegarder</button>
+                        <button id="dash-week-ok" class="flex-1 py-2.5 rounded-xl btn-brand text-white text-xs font-bold">Compris</button>
+                    </div>
                 </div>
 
                 <!-- 5. À payer bientôt -->
@@ -368,10 +385,57 @@
             <section id="view-budgets" class="view-section hidden space-y-4">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h2 class="text-lg font-extrabold">Budgets Mensuels</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Définissez vos plafonds de dépenses</p>
+                        <h2 class="text-lg font-extrabold">Gérer mon bedou</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Poches, dettes, objectifs, bilan et plafonds</p>
                     </div>
                 </div>
+
+                <!-- Poches -->
+                <div class="card p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold">👛 Mes poches</h3>
+                        <button id="btn-adjust" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Corriger mes soldes</button>
+                    </div>
+                    <div id="pockets-list" class="space-y-2"></div>
+                    <button id="btn-transfer" class="w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🔁 Transférer, retirer, déposer</button>
+                </div>
+
+                <!-- Dettes et prêts -->
+                <div class="card p-4 space-y-3">
+                    <h3 class="text-sm font-bold">🤝 Dettes et prêts</h3>
+                    <p id="debts-summary" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                    <div id="debts-list" class="space-y-2"></div>
+                    <button id="btn-add-debt" class="w-full py-2.5 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">+ Noter un prêt ou une dette</button>
+                </div>
+
+                <!-- Objectifs -->
+                <div class="card p-4 space-y-3">
+                    <h3 class="text-sm font-bold">🎯 Mes objectifs d'épargne</h3>
+                    <div id="goals-list" class="space-y-2"></div>
+                    <button id="btn-add-goal" class="w-full py-2.5 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">+ Nouvel objectif</button>
+                </div>
+
+                <!-- Bilan -->
+                <div class="card p-4">
+                    <h3 class="text-sm font-bold">📊 Bilan de la semaine</h3>
+                    <div id="week-report"></div>
+                </div>
+
+                <!-- Raccourcis -->
+                <div class="card p-4 space-y-2">
+                    <h3 class="text-sm font-bold">⚡ Mes raccourcis</h3>
+                    <div id="shortcuts-list"></div>
+                    <button id="btn-add-shortcut" class="w-full py-2.5 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">+ Nouveau raccourci</button>
+                </div>
+
+                <!-- Copies automatiques -->
+                <div class="card p-4 space-y-2">
+                    <h3 class="text-sm font-bold">🛟 Copies automatiques</h3>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Bedou garde chaque jour une copie de tes 7 derniers jours sur ce téléphone, pour réparer une erreur. Contre la perte ou le vol du téléphone, seule la sauvegarde envoyée (WhatsApp, Drive) protège.</p>
+                    <div id="auto-copies"></div>
+                </div>
+
+                <h3 class="text-sm font-bold pt-2 px-1">🧮 Plafonds de dépenses</h3>
 
                 <!-- Configuration Budget Global -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-800 shadow-sm space-y-3">
@@ -632,7 +696,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
                 </svg>
-                <span class="text-[11px]">Budgets</span>
+                <span class="text-[11px]">Gérer</span>
             </button>
 
             <button data-tab="forecast" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-500 dark:text-slate-400 font-medium transition-colors">
@@ -680,6 +744,17 @@
                             class="w-full text-2xl font-extrabold bg-slate-100 dark:bg-slate-800 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none">
                     </div>
 
+                    <!-- Poche -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Quelle poche ?</label>
+                        <div id="tx-pocket-grid" class="grid grid-cols-3 gap-2">
+                            <button type="button" data-pocket="cash">💵 Espèces</button>
+                            <button type="button" data-pocket="momo">📱 Mobile Money</button>
+                            <button type="button" data-pocket="bank">🏦 Banque</button>
+                        </div>
+                        <input type="hidden" id="tx-pocket" value="cash">
+                    </div>
+
                     <!-- Titre -->
                     <div>
                         <label for="tx-title" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Titre *</label>
@@ -716,6 +791,25 @@
                     </button>
                 </form>
             </div>
+        </div>
+
+        <!-- ================= FENÊTRE DE SAISIE GÉNÉRIQUE ================= -->
+        <div id="sheet" class="fixed inset-0 z-[60] hidden bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
+            <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="sheet-title" class="text-base font-extrabold"></h3>
+                    <button type="button" id="sheet-close" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">✕</button>
+                </div>
+                <form id="sheet-form" class="space-y-3" novalidate>
+                    <div id="sheet-body" class="space-y-3"></div>
+                    <p id="sheet-error" class="hidden text-xs font-semibold text-rose-600"></p>
+                    <button type="submit" id="sheet-submit" class="w-full py-3.5 rounded-2xl btn-brand text-white font-bold text-sm">Valider</button>
+                </form>
+            </div>
+        </div>
+        <div id="undo-bar" class="hidden fixed left-4 right-4 bottom-28 z-[70] max-w-md mx-auto px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-2xl flex items-center justify-between gap-3">
+            <span id="undo-text"></span>
+            <button id="undo-btn" class="shrink-0 px-3 py-1.5 rounded-xl bg-white/15 font-bold">Annuler</button>
         </div>
 
         <!-- ================= MODALE OPÉRATION FIXE (RÉCURRENTE) ================= -->
@@ -934,7 +1028,12 @@
             { id: 'loisirs',      name: 'Loisirs',      icon: '🎬', color: '#ec4899', type: 'expense' },
             { id: 'imprevu',      name: 'Imprévus',     icon: '🧯', color: '#e11d48', type: 'expense' },
             { id: 'salaire',      name: 'Salaire / Gain', icon: '💰', color: '#10b981', type: 'income'  },
-            { id: 'autre',        name: 'Autre',        icon: '📦', color: '#64748b', type: 'both'    }
+            { id: 'frais',        name: 'Frais (retrait, envoi)', icon: '💸', color: '#a855f7', type: 'expense' },
+            { id: 'autre',        name: 'Autre',        icon: '📦', color: '#64748b', type: 'both'    },
+            // Mouvements internes (non proposés à la saisie, exclus des dépenses et revenus)
+            { id: 'transfert',    name: 'Transfert entre poches', icon: '🔁', color: '#94a3b8', type: 'both', hidden: true },
+            { id: 'dette',        name: 'Prêt / dette', icon: '🤝', color: '#0d9488', type: 'both', hidden: true },
+            { id: 'ajustement',   name: 'Ajustement de solde', icon: '⚖️', color: '#94a3b8', type: 'both', hidden: true }
         ];
 
         // Date du jour en heure LOCALE (toISOString() donne l'heure UTC et peut décaler d'un jour)
@@ -1210,10 +1309,10 @@
             if (hasData && unsaved) {
                 if (!meta.lastExportAt) {
                     show = true;
-                    reminderText.textContent = 'Vos données n\'ont jamais été sauvegardées hors de l\'app.';
-                } else if (daysSince(meta.lastExportAt) >= 7) {
+                    reminderText.textContent = 'Tes données ne sont que sur ce téléphone. Envoie une copie sur WhatsApp ou Google Drive : un seul appui.';
+                } else if (daysSince(meta.lastExportAt) >= 3) {
                     show = true;
-                    reminderText.textContent = `Dernière sauvegarde il y a ${daysSince(meta.lastExportAt)} jours.`;
+                    reminderText.textContent = `Dernière copie envoyée il y a ${daysSince(meta.lastExportAt)} jours. Un appui pour la refaire.`;
                 }
             }
             reminder.classList.toggle('hidden', !show);
@@ -1238,7 +1337,7 @@
         }
 
         function getCategoryMeta(catId) {
-            return CATEGORIES.find(c => c.id === catId) || CATEGORIES[CATEGORIES.length - 1];
+            return CATEGORIES.find(c => c.id === catId) || CATEGORIES.find(c => c.id === 'autre');
         }
 
         function showToast(msg) {
@@ -1316,7 +1415,8 @@
         }
 
         function renderDashboard() {
-            const monthTxs = getMonthlyTransactions(state.selectedMonth);
+            const allMonthTxs = getMonthlyTransactions(state.selectedMonth);
+            const monthTxs = allMonthTxs.filter(isFlow);
 
             // Calculs mensuels
             let monthIncome = 0;
@@ -1350,7 +1450,7 @@
 
             // Rendu 5 dernières transactions du mois
             const recentContainer = document.getElementById('dash-recent-list');
-            const recent = monthTxs.slice(0, 5);
+            const recent = allMonthTxs.slice(0, 5);
             if (recent.length === 0) {
                 recentContainer.innerHTML = `
                     <div class="text-center py-6 text-slate-400 text-xs">
@@ -1498,6 +1598,8 @@
                                 <span>${cat.name}</span>
                                 <span>•</span>
                                 <span>${dateFormatted}</span>
+                                <span>•</span>
+                                <span>${pocketMeta(pocketOf(tx)).icon}</span>
                             </div>
                             ${tx.note ? `<p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHTML(tx.note)}</p>` : ''}
                         </div>
@@ -1559,7 +1661,7 @@
 
         // --- 7. RENDU DES BUDGETS ---
         function renderBudgetsView() {
-            const monthTxs = getMonthlyTransactions(state.selectedMonth);
+            const monthTxs = getMonthlyTransactions(state.selectedMonth).filter(isFlow);
             const totalMonthExpense = monthTxs
                 .filter(t => t.type === 'expense')
                 .reduce((acc, t) => acc + Number(t.amount), 0);
@@ -1587,7 +1689,7 @@
 
             // Budgets par catégorie (catégories de dépense)
             const catListContainer = document.getElementById('category-budgets-list');
-            const expenseCats = CATEGORIES.filter(c => c.type !== 'income');
+            const expenseCats = CATEGORIES.filter(c => c.type !== 'income' && !c.hidden);
 
             catListContainer.innerHTML = expenseCats.map(cat => {
                 const spent = monthTxs
@@ -1684,7 +1786,7 @@
 
         // Sépare les opérations d'un mois entre « fixes reconnues » et « variables ».
         function splitMonth(ym) {
-            const txs = state.transactions.filter(t => t.date && t.date.startsWith(ym));
+            const txs = state.transactions.filter(t => t.date && t.date.startsWith(ym) && isFlow(t));
             const used = new Set();
             const recStatus = (state.recurring || []).map(rec => {
                 let match = findRecurringMatch(rec, txs, used);
@@ -1775,7 +1877,7 @@
             // Avec un solde de départ, on raisonne de paie à paie : l'argent d'aujourd'hui doit tenir
             // jusqu'à la prochaine rentrée fixe, après avoir mis de côté les fixes à payer avant elle.
             // (Compter le salaire de fin de mois dans le reste du mois ferait dépenser l'argent du mois suivant.)
-            let horizonDays = daysLeft, nextPay = null, reserved = pendingExpense, leftoverAtPay = null;
+            let horizonDays = daysLeft, nextPay = null, reserved = pendingExpense, leftoverAtPay = null, debtReserve = 0, goalReserve = 0;
             const lateIncome = pending.filter(s => s.rec.type === 'income' && Math.min(s.rec.day, dim) < dayOfMonth).map(s => s.rec);
             if (state.settings.opening && state.settings.opening.date) {
                 basis = 'balance';
@@ -1792,10 +1894,15 @@
                     reserved = pendingExpense + sum((state.recurring || []).filter(r => r.type === 'expense' && Math.min(r.day, dimN) < d), r => r.amount);
                 }
                 if (nextPay) horizonDays = nextPay.horizon;
+                // Dettes à rendre avant la prochaine rentrée, et argent mis de côté pour les objectifs
+                const limitISO = nextPay ? `${nextPay.ym}-${String(nextPay.day).padStart(2, '0')}` : `${nextYm}-01`;
+                debtReserve = sum(xs('debts').filter(d => d.dir === 'borrowed' && !d.closed && d.due && d.due < limitISO), debtLeft);
+                goalReserve = sum(xs('goals'), g => Number(g.saved) || 0);
+                reserved += debtReserve;
                 // Une rentrée en retard de quelques jours (salaire décalé) est supposée arriver :
                 // sinon tout le mois passerait en alerte pour un simple retard de virement.
                 const expectedLate = sum(lateIncome.filter(r => dayOfMonth - Math.min(r.day, dim) <= 10), r => r.amount);
-                available = currentBalance() + expectedLate - reserved;
+                available = currentBalance() + expectedLate - reserved - goalReserve;
                 leftoverAtPay = available - pacePerDay * Math.max(0, horizonDays - 1);
             }
             const perDay = available / horizonDays;
@@ -1839,7 +1946,7 @@
 
             return {
                 curYm, nextYm, daysLeft, dayOfMonth, cur, pending, pendingExpense, pendingIncome,
-                horizonDays, nextPay, reserved, expectedLateIncome: sum(lateIncome.filter(r => dayOfMonth - Math.min(r.day, dim) <= 10), r => r.amount), available, leftoverAtPay, lateIncome, pacePerDay, trackedDays, remainingDays, projectMonth,
+                horizonDays, nextPay, reserved, debtReserve, goalReserve, expectedLateIncome: sum(lateIncome.filter(r => dayOfMonth - Math.min(r.day, dim) <= 10), r => r.amount), available, leftoverAtPay, lateIncome, pacePerDay, trackedDays, remainingDays, projectMonth,
                 realIncome, realExpense, variableStillToCome, endOfMonthBalance, perDay, basis,
                 monthsUsed, nextIncome, nextExpense, nextFixedExpense, catTotals, alerts
             };
@@ -1942,7 +2049,7 @@
 
         function openRecurringModal(id) {
             const sel = document.getElementById('rec-category');
-            sel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+            sel.innerHTML = CATEGORIES.filter(c => !c.hidden).map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
             const r = id ? (state.recurring || []).find(x => x.id === id) : null;
             document.getElementById('rec-modal-title').textContent = r ? 'Modifier l\'opération fixe' : 'Nouvelle opération fixe';
             document.getElementById('rec-id').value = r ? r.id : '';
@@ -2028,7 +2135,7 @@
             const map = {};
             state.transactions.forEach(t => {
                 const ym = (t.date || '').slice(0, 7);
-                if (!ym || ym >= cur) return;
+                if (!ym || ym >= cur || !isFlow(t)) return;
                 map[ym] = map[ym] || { inc: 0, exp: 0 };
                 map[ym][t.type === 'income' ? 'inc' : 'exp'] += Number(t.amount);
             });
@@ -2163,7 +2270,7 @@
             for (let i = 5; i >= 0; i--) months.push(shiftMonth(state.selectedMonth, -i));
             const data = months.map(ym => {
                 let inc = 0, exp = 0;
-                state.transactions.forEach(t => { if (t.date && t.date.startsWith(ym)) { if (t.type === 'income') inc += Number(t.amount); else exp += Number(t.amount); } });
+                state.transactions.forEach(t => { if (t.date && t.date.startsWith(ym) && isFlow(t)) { if (t.type === 'income') inc += Number(t.amount); else exp += Number(t.amount); } });
                 return { ym, inc, exp };
             });
             const max = Math.max(...data.map(d => Math.max(d.inc, d.exp)));
@@ -2258,6 +2365,19 @@
             f.lateIncome.forEach(r => out.push({ tone: 'info', icon: '💰', text: f.dayOfMonth - r.day <= 10
                 ? `${r.title} (prévu le ${r.day}) n'est pas encore noté. Les calculs supposent qu'il arrive bientôt : s'il est déjà là, appuie sur « Reçu ✓ » plus bas ; s'il tarde, dépense le moins possible.`
                 : `${r.title} (prévu le ${r.day}) n'est toujours pas arrivé : Bedou ne le compte plus. Dès qu'il arrive, appuie sur « Reçu ✓ » plus bas.` }));
+            // Dettes et prêts dont l'échéance arrive (3 jours) ou est passée
+            xs('debts').filter(d => !d.closed && d.due && daysUntil(d.due) <= 3).forEach(d => {
+                const dd = daysUntil(d.due), when = dd < 0 ? `depuis le ${fmtDay(d.due)}` : (dd === 0 ? 'aujourd\'hui' : `le ${fmtDay(d.due)}`);
+                out.push(d.dir === 'lent'
+                    ? { tone: dd < 0 ? 'warn' : 'info', icon: '📞', text: `${d.person} doit te rendre ${formatMoney(debtLeft(d))} ${when}. Pense à le relancer.` }
+                    : { tone: dd < 0 ? 'bad' : 'warn', icon: '💳', text: `Tu dois rendre ${formatMoney(debtLeft(d))} à ${d.person} ${when}. Bedou a déjà réservé cette somme.` });
+            });
+            // Argent sorti sans être noté (révélé par « Corriger mes soldes »)
+            const lost = sum(state.transactions.filter(t => t.category === 'ajustement' && t.type === 'expense' && t.date.startsWith(f.curYm)), t => Number(t.amount));
+            if (lost > 0) out.push({ tone: 'warn', icon: '🕳️', text: `Ce mois, ${formatMoney(lost)} sont sortis sans être notés. Note chaque dépense au moment où tu la fais, sinon les prévisions seront trop optimistes.` });
+            // Objectif d'épargne avec date
+            const goal = xs('goals').map(g => ({ g, pd: goalPerDay(g) })).filter(x => x.pd).sort((a, b) => b.pd - a.pd)[0];
+            if (goal) out.push({ tone: 'info', icon: '🎯', text: `Pour « ${goal.g.name} », mets ${formatMoney(Math.ceil(goal.pd))} de côté par jour jusqu'au ${fmtDay(goal.g.date)}.` });
             // Catégories qui dérapent, avec un plafond journalier concret
             const { avg } = variableExpenseAverages(f.curYm);
             const curByCat = {};
@@ -2330,7 +2450,7 @@
                 st.textContent = f.perDay <= 0 ? 'Stop' : (tight ? 'Serré' : 'OK');
                 st.className = `shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full ${f.perDay <= 0 ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300' : (tight ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300')}`;
                 ft.textContent = f.nextPay
-                    ? `par jour pendant ${f.horizonDays} jour${f.horizonDays > 1 ? 's' : ''}, jusqu'à ${nextPayLabel(f)}.${f.reserved > 0 ? ` ${formatMoney(f.reserved)} sont déjà mis de côté pour les fixes à payer avant.` : ''}`
+                    ? `par jour pendant ${f.horizonDays} jour${f.horizonDays > 1 ? 's' : ''}, jusqu'à ${nextPayLabel(f)}.${f.reserved > 0 ? ` ${formatMoney(f.reserved)} sont déjà réservés pour ${f.debtReserve > 0 ? 'les fixes et dettes' : 'les fixes'} à payer avant.` : ''}${f.goalReserve > 0 ? ` ${formatMoney(f.goalReserve)} restent de côté pour tes objectifs.` : ''}`
                     : `par jour pendant les ${f.daysLeft} jour${f.daysLeft > 1 ? 's' : ''} qui restent, une fois tes dépenses fixes payées.`;
             }
 
@@ -2366,7 +2486,7 @@
         let setupStep = 0;
 
         function setupRow(type, r = {}) {
-            const cats = CATEGORIES.filter(c => type === 'income' ? (c.type !== 'expense') : (c.type !== 'income'));
+            const cats = CATEGORIES.filter(c => !c.hidden && (type === 'income' ? (c.type !== 'expense') : (c.type !== 'income')));
             return `<div class="setup-row card p-3 space-y-2" data-type="${type}">
                 <div class="flex gap-2">
                     <input data-f="title" type="text" value="${escapeHTML(r.title || '')}" placeholder="${type === 'income' ? 'Ex : Salaire' : 'Ex : Loyer'}" class="flex-1 min-w-0 text-sm font-semibold bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500">
@@ -2494,6 +2614,451 @@
             });
         }
 
+        // =====================================================================
+        // --- POCHES, DETTES, OBJECTIFS, RACCOURCIS, BILAN, COPIES AUTO ---
+        // Les listes (dettes, objectifs, raccourcis) vivent dans state.settings :
+        // elles profitent ainsi de l'enregistrement, de la copie de secours et de la sauvegarde existants.
+        // =====================================================================
+        const POCKETS = [
+            { id: 'cash', name: 'Espèces', icon: '💵' },
+            { id: 'momo', name: 'Mobile Money', icon: '📱' },
+            { id: 'bank', name: 'Banque', icon: '🏦' }
+        ];
+        // Mouvements qui déplacent de l'argent sans être une vraie dépense ou une vraie rentrée.
+        const NON_FLOW = new Set(['transfert', 'dette', 'ajustement']);
+        function isFlow(t) { return !NON_FLOW.has(t.category); }
+        function pocketOf(t) { return POCKETS.some(p => p.id === t.pocket) ? t.pocket : 'cash'; }
+        function pocketMeta(id) { return POCKETS.find(p => p.id === id) || POCKETS[0]; }
+        function xs(k) { return Array.isArray(state.settings[k]) ? state.settings[k] : []; }
+        function num(v) { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; }
+        function afterOpening(t) {
+            const o = state.settings.opening;
+            if (!o || !o.date) return true;
+            return t.date > o.date || (t.date === o.date && (t.createdAt || 0) >= (o.at || 0));
+        }
+        function pocketBalances() {
+            const o = state.settings.opening || {};
+            const b = { cash: Number(o.cash) || 0, momo: Number(o.momo) || 0, bank: Number(o.bank) || 0 };
+            state.transactions.filter(afterOpening).forEach(t => { b[pocketOf(t)] += (t.type === 'income' ? 1 : -1) * Number(t.amount); });
+            return b;
+        }
+        function defaultPocket() {
+            const last = state.transactions.filter(t => !t.transferId && t.pocket).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
+            return last ? pocketOf(last) : 'cash';
+        }
+        function mkTx(o) { return { id: newId('tx'), date: localISODate(), note: '', createdAt: Date.now(), pocket: 'cash', ...o }; }
+        function fmtDay(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); }
+        function daysUntil(iso) { const t = new Date(localISODate() + 'T00:00:00'); return Math.round((new Date(iso + 'T00:00:00') - t) / 86400000); }
+
+        // Écrit en une fois : réglages modifiés + opérations ajoutées / supprimées.
+        async function saveAll({ settingsPatch, puts = [], deletes = [], toast, isDataChange = true }) {
+            const newSettings = settingsPatch ? { ...state.settings, ...settingsPatch } : state.settings;
+            const del = new Set(deletes), putIds = new Set(puts.map(p => p.id));
+            const saved = await commit({
+                stores: ['transactions'],
+                isDataChange,
+                idbWork: (tx) => {
+                    const s = tx.objectStore('transactions');
+                    puts.forEach(r => s.put(r));
+                    deletes.forEach(id => s.delete(id));
+                    if (settingsPatch) tx.objectStore('kv_store').put({ key: 'settings', value: newSettings });
+                },
+                applyState: () => {
+                    state.settings = newSettings;
+                    state.transactions = state.transactions.filter(t => !del.has(t.id) && !putIds.has(t.id)).concat(puts);
+                }
+            });
+            if (saved) { renderAll(); if (toast) showToast(toast); }
+            return saved;
+        }
+
+        // --- Fenêtre de saisie générique ---
+        const INPUT_CLS = 'w-full text-sm font-semibold bg-slate-100 dark:bg-slate-800 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500';
+        function fld(label, inner) { return `<label class="block"><span class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">${label}</span>${inner}</label>`; }
+        function numField(name, label, required = true, value = '') { return fld(label, `<input name="${name}" type="number" inputmode="decimal" min="0" step="any" ${required ? 'required' : ''} value="${escapeHTML(String(value))}" placeholder="0" class="${INPUT_CLS}">`); }
+        function textField(name, label, ph = '', required = true, value = '') { return fld(label, `<input name="${name}" type="text" maxlength="60" ${required ? 'required' : ''} value="${escapeHTML(String(value))}" placeholder="${escapeHTML(ph)}" class="${INPUT_CLS}">`); }
+        function dateField(name, label, value = '') { return fld(label, `<input name="${name}" type="date" value="${value}" class="${INPUT_CLS}">`); }
+        function choiceField(name, label, options, val) {
+            return fld(label, `<div class="grid grid-cols-${options.length} gap-2">${options.map(o => `<label class="cursor-pointer"><input type="radio" name="${name}" value="${o.v}" ${o.v === val ? 'checked' : ''} class="peer sr-only"><span class="block text-center py-2.5 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 peer-checked:bg-emerald-600 peer-checked:text-white">${o.t}</span></label>`).join('')}</div>`);
+        }
+        function pocketField(name, label, val) { return choiceField(name, label, POCKETS.map(p => ({ v: p.id, t: `${p.icon} ${p.name}` })), val); }
+        function hint(t) { return `<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${t}</p>`; }
+
+        let sheetHandler = null, sheetBusy = false;
+        function openSheet(title, body, onSubmit, submitLabel = 'Valider') {
+            document.getElementById('sheet-title').textContent = title;
+            document.getElementById('sheet-body').innerHTML = body;
+            document.getElementById('sheet-submit').textContent = submitLabel;
+            document.getElementById('sheet-error').classList.add('hidden');
+            sheetHandler = onSubmit;
+            document.getElementById('sheet').classList.remove('hidden');
+            const first = document.querySelector('#sheet-body input[type=number], #sheet-body input[type=text]');
+            if (first) setTimeout(() => first.focus(), 100);
+        }
+        function closeSheet() { document.getElementById('sheet').classList.add('hidden'); sheetHandler = null; }
+
+        // --- Annuler la dernière saisie rapide ---
+        let undoTimer = null, undoAction = null;
+        function showUndo(text, action) {
+            const bar = document.getElementById('undo-bar');
+            document.getElementById('undo-text').textContent = text;
+            undoAction = action;
+            bar.classList.remove('hidden');
+            clearTimeout(undoTimer);
+            undoTimer = setTimeout(() => { bar.classList.add('hidden'); undoAction = null; }, 6000);
+        }
+
+        // --- Poches ---
+        function openTransfer() {
+            openSheet('Transférer entre mes poches', `
+                ${hint('Retrait au guichet, dépôt sur Mobile Money, virement vers la banque… Ton argent change de poche sans être dépensé. Seuls les frais comptent comme une dépense.')}
+                ${pocketField('from', 'Depuis', 'momo')}
+                ${pocketField('to', 'Vers', 'cash')}
+                ${numField('amount', 'Montant transféré')}
+                ${numField('fee', 'Frais payés (retrait, envoi) — laisse vide si aucun', false)}`,
+            async (v) => {
+                if (v.from === v.to) return 'Choisis deux poches différentes.';
+                const amount = num(v.amount), fee = num(v.fee);
+                if (!(amount > 0)) return 'Indique le montant.';
+                const tid = newId('tr'), pf = pocketMeta(v.from), pt = pocketMeta(v.to);
+                const puts = [
+                    mkTx({ type: 'expense', amount, title: `Vers ${pt.name}`, category: 'transfert', pocket: pf.id, transferId: tid }),
+                    mkTx({ type: 'income', amount, title: `Depuis ${pf.name}`, category: 'transfert', pocket: pt.id, transferId: tid })
+                ];
+                if (fee > 0) puts.push(mkTx({ type: 'expense', amount: fee, title: `Frais ${pf.name} → ${pt.name}`, category: 'frais', pocket: pf.id, transferId: tid }));
+                return saveAll({ puts, toast: 'Transfert enregistré' });
+            }, 'Enregistrer le transfert');
+        }
+
+        function openAdjust() {
+            const b = pocketBalances();
+            openSheet('Corriger mes soldes', `
+                ${hint('Compte ce que tu as vraiment dans chaque poche et écris-le. Bedou enregistre la différence pour que l\'app colle à la réalité.')}
+                ${POCKETS.map(p => numField('p_' + p.id, `${p.icon} ${p.name} — Bedou dit ${formatMoney(b[p.id])}`, false, Math.round(b[p.id]))).join('')}`,
+            async (v) => {
+                const puts = [];
+                POCKETS.forEach(p => {
+                    if (v['p_' + p.id] === undefined || String(v['p_' + p.id]).trim() === '') return;
+                    const diff = num(v['p_' + p.id]) - b[p.id];
+                    if (Math.abs(diff) >= 1) puts.push(mkTx({ type: diff > 0 ? 'income' : 'expense', amount: Math.round(Math.abs(diff) * 100) / 100, title: 'Ajustement du solde', category: 'ajustement', pocket: p.id, note: diff < 0 ? 'Argent sorti sans être noté' : 'Argent en plus non noté' }));
+                });
+                if (!puts.length) { showToast('Tes soldes sont déjà justes 👍'); return true; }
+                return saveAll({ puts, toast: 'Soldes corrigés' });
+            }, 'Corriger');
+        }
+
+        // --- Dettes et prêts ---
+        function debtLeft(d) { return Math.max(0, Number(d.amount) - (Number(d.repaid) || 0)); }
+        function openDebtAdd() {
+            openSheet('Noter un prêt ou une dette', `
+                ${choiceField('dir', 'Ce qui s\'est passé', [{ v: 'lent', t: '↗️ J\'ai prêté' }, { v: 'borrowed', t: '↙️ J\'ai emprunté' }], 'lent')}
+                ${textField('person', 'Avec qui ?', 'Ex : Koffi')}
+                ${numField('amount', 'Montant')}
+                ${dateField('due', 'À rendre le (facultatif)')}
+                ${pocketField('pocket', 'Poche concernée', defaultPocket())}
+                <label class="flex items-start gap-2 text-xs font-semibold"><input type="checkbox" name="moved" value="1" checked class="mt-0.5 w-4 h-4 accent-emerald-600"><span>L'argent sort ou entre dans mon bedou aujourd'hui<br><span class="font-normal text-slate-500 dark:text-slate-400">Décoche pour une ancienne dette déjà comprise dans tes soldes.</span></span></label>`,
+            async (v) => {
+                const amount = num(v.amount), person = String(v.person || '').trim().slice(0, 60);
+                if (!person || !(amount > 0)) return 'Indique la personne et le montant.';
+                const d = { id: newId('debt'), dir: v.dir === 'borrowed' ? 'borrowed' : 'lent', person, amount, repaid: 0, date: localISODate(), due: isValidISODate(v.due) ? v.due : '', closed: false };
+                const puts = v.moved ? [mkTx({ type: d.dir === 'lent' ? 'expense' : 'income', amount, title: d.dir === 'lent' ? `Prêt à ${person}` : `Emprunt à ${person}`, category: 'dette', pocket: v.pocket, debtId: d.id })] : [];
+                return saveAll({ settingsPatch: { debts: xs('debts').concat(d) }, puts, toast: d.dir === 'lent' ? 'Prêt noté' : 'Dette notée' });
+            }, 'Enregistrer');
+        }
+        function openDebtRepay(id) {
+            const d = xs('debts').find(x => x.id === id); if (!d) return;
+            openSheet(d.dir === 'lent' ? `${d.person} me rembourse` : `Je rembourse ${d.person}`, `
+                ${hint(`Reste dû : <b>${formatMoney(debtLeft(d))}</b>. Tu peux noter un remboursement partiel.`)}
+                ${numField('amount', 'Montant remboursé', true, debtLeft(d))}
+                ${pocketField('pocket', d.dir === 'lent' ? 'Reçu sur' : 'Payé avec', defaultPocket())}`,
+            async (v) => {
+                const amount = Math.min(num(v.amount), debtLeft(d));
+                if (!(amount > 0)) return 'Indique le montant.';
+                const repaid = (Number(d.repaid) || 0) + amount;
+                const nd = { ...d, repaid, closed: repaid >= Number(d.amount) - 0.5 };
+                const puts = [mkTx({ type: d.dir === 'lent' ? 'income' : 'expense', amount, title: d.dir === 'lent' ? `Remboursement de ${d.person}` : `Remboursement à ${d.person}`, category: 'dette', pocket: v.pocket, debtId: d.id })];
+                return saveAll({ settingsPatch: { debts: xs('debts').map(x => x.id === id ? nd : x) }, puts, toast: nd.closed ? 'Réglé ✓' : 'Remboursement noté' });
+            }, 'Enregistrer');
+        }
+        async function deleteDebt(id) {
+            const d = xs('debts').find(x => x.id === id); if (!d) return;
+            const ok = await showConfirm('Supprimer cette ligne ?', `${d.person} · ${formatMoney(d.amount)}. Les mouvements d'argent liés seront aussi effacés (à faire seulement en cas d'erreur de saisie).`);
+            if (!ok) return;
+            await saveAll({ settingsPatch: { debts: xs('debts').filter(x => x.id !== id) }, deletes: state.transactions.filter(t => t.debtId === id).map(t => t.id), toast: 'Supprimé' });
+        }
+
+        // --- Objectifs d'épargne ---
+        function goalPerDay(g) {
+            const left = Math.max(0, Number(g.target) - (Number(g.saved) || 0));
+            if (!g.date || !left) return null;
+            const days = Math.max(1, daysUntil(g.date));
+            return left / days;
+        }
+        function openGoalAdd() {
+            openSheet('Nouvel objectif d\'épargne', `
+                ${textField('name', 'Pour quoi ?', 'Ex : Moto, fête de fin d\'année, loyer d\'avance')}
+                ${numField('target', 'Montant à atteindre')}
+                ${dateField('date', 'Pour quand ? (facultatif)')}
+                ${hint('L\'argent que tu mets de côté reste dans tes poches, mais Bedou le retire de ce que tu peux dépenser chaque jour.')}`,
+            async (v) => {
+                const target = num(v.target), name = String(v.name || '').trim().slice(0, 60);
+                if (!name || !(target > 0)) return 'Indique le nom et le montant.';
+                const g = { id: newId('goal'), name, target, saved: 0, date: isValidISODate(v.date) ? v.date : '', done: false, createdAt: Date.now() };
+                return saveAll({ settingsPatch: { goals: xs('goals').concat(g) }, toast: 'Objectif créé 🎯' });
+            }, 'Créer l\'objectif');
+        }
+        function openGoalSave(id) {
+            const g = xs('goals').find(x => x.id === id); if (!g) return;
+            const pd = goalPerDay(g);
+            openSheet(`Mettre de côté : ${g.name}`, `
+                ${hint(`Déjà de côté : <b>${formatMoney(g.saved || 0)}</b> sur ${formatMoney(g.target)}.`)}
+                ${numField('amount', 'Montant que je mets de côté', true, pd ? Math.ceil(pd * 7 / 500) * 500 : '')}
+                ${choiceField('mode', 'Opération', [{ v: 'add', t: '+ J\'ajoute' }, { v: 'take', t: '− Je reprends' }], 'add')}`,
+            async (v) => {
+                const amount = num(v.amount);
+                if (!(amount > 0)) return 'Indique le montant.';
+                const saved = Math.max(0, (Number(g.saved) || 0) + (v.mode === 'take' ? -amount : amount));
+                return saveAll({ settingsPatch: { goals: xs('goals').map(x => x.id === id ? { ...x, saved } : x) }, toast: saved >= g.target ? 'Objectif atteint ! 🎉' : 'C\'est noté' });
+            }, 'Valider');
+        }
+        async function finishGoal(id) {
+            const g = xs('goals').find(x => x.id === id); if (!g) return;
+            const ok = await showConfirm('Objectif utilisé ?', `L'argent mis de côté pour « ${g.name} » redevient libre. Note ensuite l'achat avec « J'ai dépensé ».`);
+            if (!ok) return;
+            await saveAll({ settingsPatch: { goals: xs('goals').filter(x => x.id !== id) }, toast: 'Objectif clôturé' });
+        }
+
+        // --- Raccourcis : une dépense habituelle en un geste ---
+        function learnedShortcuts() {
+            const since = new Date(); since.setDate(since.getDate() - 60);
+            const sinceISO = localISODate(since);
+            const groups = new Map();
+            state.transactions.filter(t => t.type === 'expense' && isFlow(t) && !t.transferId && t.date >= sinceISO).forEach(t => {
+                const key = `${normalizeText(t.title)}|${Number(t.amount)}|${t.category}`;
+                const g = groups.get(key) || { title: t.title, amount: Number(t.amount), category: t.category, pocket: pocketOf(t), n: 0, last: 0 };
+                g.n++; if ((t.createdAt || 0) >= g.last) { g.last = t.createdAt || 0; g.pocket = pocketOf(t); }
+                groups.set(key, g);
+            });
+            return [...groups.values()].filter(g => g.n >= 2).sort((a, b) => b.n - a.n || b.last - a.last);
+        }
+        function allShortcuts() {
+            const manual = xs('shortcuts').map(s => ({ ...s, manual: true }));
+            const keys = new Set(manual.map(s => `${normalizeText(s.title)}|${Number(s.amount)}`));
+            const learned = learnedShortcuts().filter(s => !keys.has(`${normalizeText(s.title)}|${s.amount}`));
+            return manual.concat(learned).slice(0, 6);
+        }
+        async function useShortcut(i) {
+            const s = allShortcuts()[i]; if (!s) return;
+            const rec = mkTx({ type: 'expense', amount: Number(s.amount), title: s.title, category: s.category, pocket: s.pocket || defaultPocket() });
+            const ok = await saveAll({ puts: [rec] });
+            if (ok) showUndo(`${s.title} : −${formatMoney(s.amount)} noté`, () => saveAll({ deletes: [rec.id], toast: 'Annulé' }));
+        }
+        function openShortcutAdd() {
+            const cats = CATEGORIES.filter(c => !c.hidden && c.type !== 'income');
+            openSheet('Nouveau raccourci', `
+                ${hint('Pour une dépense que tu fais souvent (déjeuner, woro-woro, crédit…). Ensuite, un seul appui sur l\'accueil suffit pour la noter.')}
+                ${textField('title', 'Nom', 'Ex : Déjeuner')}
+                ${numField('amount', 'Montant habituel')}
+                ${fld('Catégorie', `<select name="category" class="${INPUT_CLS}">${cats.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('')}</select>`)}
+                ${pocketField('pocket', 'Payé avec', defaultPocket())}`,
+            async (v) => {
+                const amount = num(v.amount), title = String(v.title || '').trim().slice(0, 40);
+                if (!title || !(amount > 0)) return 'Indique le nom et le montant.';
+                const cat = cats.some(c => c.id === v.category) ? v.category : 'autre';
+                return saveAll({ settingsPatch: { shortcuts: xs('shortcuts').concat({ id: newId('sc'), title, amount, category: cat, pocket: v.pocket }).slice(-8) }, toast: 'Raccourci créé ⚡' });
+            }, 'Créer');
+        }
+
+        // --- Bilan de la semaine (lundi → dimanche) ---
+        function weekReport() {
+            const today = new Date();
+            const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            start.setDate(start.getDate() - ((start.getDay() + 6) % 7)); // lundi de cette semaine
+            if (today.getDay() !== 0) start.setDate(start.getDate() - 7);  // sauf le dimanche : la semaine passée
+            const end = new Date(start); end.setDate(end.getDate() + 6);
+            const pStart = new Date(start); pStart.setDate(pStart.getDate() - 7);
+            const pEnd = new Date(start); pEnd.setDate(pEnd.getDate() - 1);
+            const s = localISODate(start), e = localISODate(end), ps = localISODate(pStart), pe = localISODate(pEnd);
+            const exp = (a, b) => state.transactions.filter(t => t.type === 'expense' && isFlow(t) && t.date >= a && t.date <= b);
+            const cur = exp(s, e), prev = exp(ps, pe);
+            const byCat = {}, prevByCat = {};
+            cur.forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + Number(t.amount); });
+            prev.forEach(t => { prevByCat[t.category] = (prevByCat[t.category] || 0) + Number(t.amount); });
+            const total = sum(cur, t => Number(t.amount)), prevTotal = sum(prev, t => Number(t.amount));
+            const top = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 3);
+            const days = new Set(cur.map(t => t.date)).size;
+            let tip;
+            const rises = prev.length ? Object.entries(byCat).map(([k, v]) => [k, v - (prevByCat[k] || 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]) : [];
+            if (!cur.length) tip = 'Aucune dépense notée sur cette semaine. Note tout, même 100 F : sans ça, Bedou ne peut pas t\'aider.';
+            else if (rises.length && rises[0][1] > total * 0.1) {
+                const c = getCategoryMeta(rises[0][0]);
+                tip = `${c.icon} ${c.name} a pris ${formatMoney(rises[0][1])} de plus que la semaine d'avant. Cette semaine, vise ${formatMoney(prevByCat[rises[0][0]] || 0)} au maximum sur ce poste.`;
+            } else {
+                const c = getCategoryMeta(top[0][0]);
+                tip = `Ton plus gros poste : ${c.icon} ${c.name} (${formatMoney(top[0][1])}). Essaie de le ramener à ${formatMoney(Math.floor(top[0][1] * 0.85 / 500) * 500)} la semaine prochaine.`;
+            }
+            if (cur.length && days < 4) tip += ` Tu n'as noté des dépenses que ${days} jour${days > 1 ? 's' : ''} sur 7 : vise 7 sur 7 pour des conseils justes.`;
+            return { s, e, total, prevTotal, top, days, tip, count: cur.length };
+        }
+        function weekReportHTML(r) {
+            const diff = r.prevTotal > 0 ? Math.round((r.total - r.prevTotal) / r.prevTotal * 100) : null;
+            return `
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Du ${fmtDay(r.s)} au ${fmtDay(r.e)}</p>
+                <div class="flex items-end justify-between gap-2 mt-1">
+                    <p class="text-2xl font-extrabold tracking-tight">${formatMoney(r.total)}</p>
+                    ${diff === null ? '' : `<span class="text-[11px] font-bold px-2 py-1 rounded-full ${diff > 0 ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' : 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300'}">${diff > 0 ? '+' : ''}${diff} % vs semaine d'avant</span>`}
+                </div>
+                ${r.top.length ? `<div class="mt-2 space-y-1">${r.top.map(([k, v]) => { const c = getCategoryMeta(k); return `<div class="flex justify-between text-xs"><span>${c.icon} ${c.name}</span><span class="font-bold">${formatMoney(v)}</span></div>`; }).join('')}</div>` : ''}
+                <p class="mt-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs leading-relaxed">👉 ${escapeHTML(r.tip)}</p>`;
+        }
+
+        // --- Copies automatiques (7 derniers jours, sur ce téléphone) ---
+        const SNAP_KEY = 'bedou_copies_auto_v1';
+        function readAutoCopies() { try { const l = JSON.parse(localStorage.getItem(SNAP_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+        function takeAutoCopy() {
+            if (!state.transactions.length) return;
+            const day = localISODate();
+            const list = readAutoCopies().filter(c => c.day !== day);
+            list.unshift({ day, at: Date.now(), transactions: state.transactions, budgets: state.budgets, settings: state.settings, recurring: state.recurring });
+            try { localStorage.setItem(SNAP_KEY, JSON.stringify(list.slice(0, 7))); }
+            catch (e) { try { localStorage.setItem(SNAP_KEY, JSON.stringify(list.slice(0, 2))); } catch (e2) { /* plein : tant pis */ } }
+        }
+        async function restoreAutoCopy(day) {
+            const c = readAutoCopies().find(x => x.day === day); if (!c) return;
+            const ok = await showConfirm(`Revenir au ${fmtDay(day)} ?`, `Ton app reprendra l'état du ${fmtDay(day)} (${c.transactions.length} opérations). Tout ce que tu as noté depuis sera perdu.`);
+            if (!ok) return;
+            const txs = c.transactions.map(sanitizeTransaction).filter(Boolean);
+            const saved = await commit({
+                stores: ['transactions'],
+                idbWork: (tx) => {
+                    const s = tx.objectStore('transactions'); s.clear(); txs.forEach(t => s.put(t));
+                    const kv = tx.objectStore('kv_store');
+                    kv.put({ key: 'budgets', value: c.budgets || { global: 0, categories: {} } });
+                    kv.put({ key: 'settings', value: { ...state.settings, ...c.settings } });
+                    kv.put({ key: 'recurring', value: c.recurring || [] });
+                },
+                applyState: () => {
+                    state.transactions = txs; state.budgets = c.budgets || { global: 0, categories: {} };
+                    state.settings = { ...state.settings, ...c.settings }; state.recurring = c.recurring || [];
+                }
+            });
+            if (saved) { renderAll(); showToast(`App revenue au ${fmtDay(day)}`); }
+        }
+
+        // --- Rendu ---
+        function renderExtras() {
+            const b = pocketBalances();
+            const hasPockets = (state.settings.opening && state.settings.opening.date) || state.transactions.some(t => t.pocket);
+            // Accueil : poches
+            const hp = document.getElementById('dash-pockets');
+            hp.classList.toggle('hidden', !hasPockets);
+            hp.innerHTML = POCKETS.map(p => `<span class="glass-pill px-2.5 py-1 rounded-full">${p.icon} ${formatMoney(Math.round(b[p.id]))}</span>`).join('');
+            // Accueil : raccourcis
+            const scs = allShortcuts();
+            document.getElementById('dash-shortcuts').innerHTML = scs.map((s, i) => { const c = getCategoryMeta(s.category); return `<button data-shortcut="${i}" class="shrink-0 px-3 py-2 rounded-2xl bg-white dark:bg-slate-900 shadow-sm border border-slate-200/70 dark:border-slate-800 text-xs font-bold btn-active">${c.icon} ${escapeHTML(s.title)} <span class="text-slate-500 dark:text-slate-400 font-semibold">${formatMoney(s.amount)}</span></button>`; }).join('')
+                + `<button data-shortcut-add class="shrink-0 px-3 py-2 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-500 dark:text-slate-400">+ ${scs.length ? 'Raccourci' : 'Crée un raccourci (déjeuner, transport…)'}</button>`;
+            // Accueil : bilan du dimanche (affiché dimanche et lundi, jusqu'à « Compris »)
+            const wr = weekReport(), dow = new Date().getDay();
+            const showWeek = (dow === 0 || dow === 1) && state.settings.weekSeen !== wr.s && (wr.count > 0 || state.settings.onboarded);
+            document.getElementById('dash-week-card').classList.toggle('hidden', !showWeek);
+            if (showWeek) document.getElementById('dash-week').innerHTML = weekReportHTML(wr);
+            // Gérer : poches
+            document.getElementById('pockets-list').innerHTML = POCKETS.map(p => `<div class="flex items-center justify-between text-sm"><span>${p.icon} ${p.name}</span><span class="font-extrabold ${b[p.id] < 0 ? 'text-rose-600' : ''}">${formatMoney(Math.round(b[p.id]))}</span></div>`).join('')
+                + (POCKETS.some(p => b[p.id] < 0) ? hint('⚠️ Une poche est négative : une dépense a sûrement été notée sur la mauvaise poche, ou un transfert manque. Utilise « Corriger ».') : '');
+            // Gérer : dettes
+            const debts = xs('debts'), open = debts.filter(d => !d.closed);
+            const owedToMe = sum(open.filter(d => d.dir === 'lent'), debtLeft), iOwe = sum(open.filter(d => d.dir === 'borrowed'), debtLeft);
+            document.getElementById('debts-summary').innerHTML = open.length
+                ? `<span class="text-green-700 dark:text-green-300 font-bold">On te doit ${formatMoney(owedToMe)}</span> · <span class="text-rose-600 dark:text-rose-400 font-bold">Tu dois ${formatMoney(iOwe)}</span>`
+                : 'Rien en cours. Note ici l\'argent prêté ou emprunté, Bedou te rappellera les dates.';
+            document.getElementById('debts-list').innerHTML = open.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')).map(d => {
+                const late = d.due && daysUntil(d.due) < 0;
+                return `<div data-debt-id="${escapeHTML(d.id)}" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 flex items-center gap-2">
+                    <span class="text-lg">${d.dir === 'lent' ? '↗️' : '↙️'}</span>
+                    <span class="flex-1 min-w-0"><span class="block text-xs font-bold truncate">${escapeHTML(d.person)} · ${formatMoney(debtLeft(d))}</span>
+                    <span class="block text-[11px] ${late ? 'text-rose-600 font-semibold' : 'text-slate-500 dark:text-slate-400'}">${d.dir === 'lent' ? 'te doit' : 'tu lui dois'}${d.due ? ` · ${late ? 'en retard depuis le' : 'le'} ${fmtDay(d.due)}` : ''}${d.repaid ? ` · déjà ${formatMoney(d.repaid)} rendus` : ''}</span></span>
+                    <button data-debt-action="repay" class="shrink-0 px-2.5 py-1.5 rounded-xl btn-brand text-white text-[11px] font-bold">Remboursé</button>
+                    <button data-debt-action="delete" aria-label="Supprimer" class="shrink-0 w-7 h-7 rounded-lg bg-slate-200/70 dark:bg-slate-700 text-slate-500 text-xs">✕</button>
+                </div>`; }).join('');
+            // Gérer : objectifs
+            const goals = xs('goals');
+            document.getElementById('goals-list').innerHTML = goals.length ? goals.map(g => {
+                const pct = Math.min(100, Math.round((Number(g.saved) || 0) / g.target * 100)), pd = goalPerDay(g);
+                return `<div data-goal-id="${escapeHTML(g.id)}" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-2">
+                    <div class="flex items-center justify-between gap-2"><span class="text-xs font-bold truncate">🎯 ${escapeHTML(g.name)}</span><span class="text-[11px] font-bold">${formatMoney(g.saved || 0)} / ${formatMoney(g.target)}</span></div>
+                    <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full xp-fill" style="width:${pct}%"></div></div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">${pct >= 100 ? 'Objectif atteint 🎉' : (pd ? `Mets ${formatMoney(Math.ceil(pd))} de côté par jour pour y être le ${fmtDay(g.date)}.` : 'Pas de date : mets de côté dès que tu peux.')}</p>
+                    <div class="flex gap-2"><button data-goal-action="save" class="flex-1 py-2 rounded-xl btn-brand text-white text-[11px] font-bold">Mettre de côté</button><button data-goal-action="finish" class="px-3 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-700 text-[11px] font-bold">Utilisé / arrêter</button></div>
+                </div>`; }).join('') : hint('Un projet (moto, fête, loyer d\'avance) ? Fixe un montant et une date : Bedou te dit combien mettre de côté chaque jour.');
+            // Gérer : bilan, raccourcis, copies
+            document.getElementById('week-report').innerHTML = weekReportHTML(wr);
+            document.getElementById('shortcuts-list').innerHTML = xs('shortcuts').length ? xs('shortcuts').map(s => { const c = getCategoryMeta(s.category); return `<div data-sc-id="${escapeHTML(s.id)}" class="flex items-center justify-between text-xs py-1"><span>${c.icon} ${escapeHTML(s.title)} · ${formatMoney(s.amount)} · ${pocketMeta(s.pocket).icon}</span><button data-sc-del aria-label="Supprimer" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button></div>`; }).join('')
+                : hint('Les dépenses que tu notes souvent (même nom, même montant) apparaissent aussi toutes seules sur l\'accueil.');
+            const copies = readAutoCopies();
+            document.getElementById('auto-copies').innerHTML = copies.length ? copies.map(c => `<div class="flex items-center justify-between text-xs py-1"><span>${fmtDay(c.day)} · ${c.transactions.length} opérations</span><button data-copy-day="${c.day}" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Revenir à ce jour</button></div>`).join('') : hint('Aucune copie pour l\'instant : la première sera faite à la prochaine ouverture.');
+        }
+
+        function bindExtras() {
+            document.getElementById('sheet-close').addEventListener('click', closeSheet);
+            document.getElementById('sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
+            document.getElementById('sheet-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (sheetBusy || !sheetHandler) return;
+                const v = Object.fromEntries(new FormData(e.target).entries());
+                sheetBusy = true;
+                try {
+                    const r = await sheetHandler(v);
+                    if (typeof r === 'string') { const er = document.getElementById('sheet-error'); er.textContent = r; er.classList.remove('hidden'); }
+                    else if (r !== false) closeSheet();
+                } finally { sheetBusy = false; }
+            });
+            document.getElementById('undo-btn').addEventListener('click', async () => {
+                document.getElementById('undo-bar').classList.add('hidden');
+                const a = undoAction; undoAction = null; clearTimeout(undoTimer);
+                if (a) await a();
+            });
+            document.getElementById('dash-shortcuts').addEventListener('click', (e) => {
+                if (e.target.closest('[data-shortcut-add]')) return openShortcutAdd();
+                const b = e.target.closest('[data-shortcut]'); if (b) useShortcut(Number(b.dataset.shortcut));
+            });
+            document.getElementById('btn-transfer').addEventListener('click', openTransfer);
+            document.getElementById('btn-adjust').addEventListener('click', openAdjust);
+            document.getElementById('btn-add-debt').addEventListener('click', openDebtAdd);
+            document.getElementById('btn-add-goal').addEventListener('click', openGoalAdd);
+            document.getElementById('btn-add-shortcut').addEventListener('click', openShortcutAdd);
+            document.getElementById('debts-list').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-debt-action]'); if (!b) return;
+                const id = b.closest('[data-debt-id]').dataset.debtId;
+                if (b.dataset.debtAction === 'repay') openDebtRepay(id); else deleteDebt(id);
+            });
+            document.getElementById('goals-list').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-goal-action]'); if (!b) return;
+                const id = b.closest('[data-goal-id]').dataset.goalId;
+                if (b.dataset.goalAction === 'save') openGoalSave(id); else finishGoal(id);
+            });
+            document.getElementById('shortcuts-list').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-sc-del]'); if (!b) return;
+                const id = b.closest('[data-sc-id]').dataset.scId;
+                saveAll({ settingsPatch: { shortcuts: xs('shortcuts').filter(s => s.id !== id) }, toast: 'Raccourci supprimé' });
+            });
+            document.getElementById('auto-copies').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-copy-day]'); if (b) restoreAutoCopy(b.dataset.copyDay);
+            });
+            document.getElementById('dash-week-ok').addEventListener('click', () => saveAll({ settingsPatch: { weekSeen: weekReport().s }, isDataChange: false }));
+            document.getElementById('dash-week-backup').addEventListener('click', backupNow);
+            document.getElementById('tx-pocket-grid').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-pocket]'); if (b) setModalPocket(b.dataset.pocket);
+            });
+        }
+
+        function setModalPocket(id) {
+            document.getElementById('tx-pocket').value = pocketMeta(id).id;
+            document.querySelectorAll('#tx-pocket-grid [data-pocket]').forEach(b => {
+                const on = b.dataset.pocket === pocketMeta(id).id;
+                b.className = `py-2.5 rounded-xl text-[11px] font-bold transition-all ${on ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+            });
+        }
+
         // --- 8. AJOUT / MODIFICATION / SUPPRESSION DE TRANSACTION ---
         function populateCategorySelectors() {
             // Select filtre
@@ -2503,7 +3068,7 @@
 
             // Grille dans la modale
             const grid = document.getElementById('tx-category-grid');
-            grid.innerHTML = CATEGORIES.map(c => `
+            grid.innerHTML = CATEGORIES.filter(c => !c.hidden).map(c => `
                 <button type="button" data-cat-id="${c.id}"
                     class="cat-choice-btn flex flex-col items-center justify-center p-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-center transition-all">
                     <span class="text-xl mb-0.5">${c.icon}</span>
@@ -2553,6 +3118,7 @@
             document.getElementById('tx-date').value = localISODate();
             selectModalCategory(type === 'income' ? 'salaire' : 'alimentation');
             setModalTxType(type);
+            setModalPocket(defaultPocket());
             document.getElementById('tx-modal').classList.remove('hidden');
             setTimeout(() => document.getElementById('tx-amount').focus(), 100);
         }
@@ -2560,6 +3126,8 @@
         function openEditTransaction(id) {
             const tx = state.transactions.find(t => t.id === id);
             if (!tx) return;
+            if (tx.transferId) { showToast('Un transfert ne se modifie pas : supprime-le et refais-le'); return; }
+            if (tx.debtId) { showToast('Gère ce mouvement dans Gérer > Dettes et prêts'); switchTab('budgets'); return; }
             document.getElementById('tx-modal-title').textContent = 'Modifier l\'opération';
             document.getElementById('tx-id').value = tx.id;
             document.getElementById('tx-amount').value = tx.amount;
@@ -2568,16 +3136,21 @@
             document.getElementById('tx-date').value = tx.date;
             setModalTxType(tx.type);
             selectModalCategory(tx.category);
+            setModalPocket(pocketOf(tx));
             document.getElementById('tx-modal').classList.remove('hidden');
         }
 
         async function confirmDeleteTransaction(id) {
-            const ok = await showConfirm('Supprimer l\'opération', 'Voulez-vous vraiment supprimer cette transaction ?');
+            const target = state.transactions.find(t => t.id === id);
+            if (target && target.debtId) { showToast('Gère ce mouvement dans Gérer > Dettes et prêts'); switchTab('budgets'); return; }
+            const ids = target && target.transferId ? state.transactions.filter(t => t.transferId === target.transferId).map(t => t.id) : [id];
+            const ok = await showConfirm('Supprimer l\'opération', ids.length > 1 ? 'Ce transfert (et ses frais) sera supprimé en entier.' : 'Voulez-vous vraiment supprimer cette transaction ?');
             if (!ok) return;
+            const del = new Set(ids);
             const saved = await commit({
                 stores: ['transactions'],
-                idbWork: (tx) => tx.objectStore('transactions').delete(id),
-                applyState: () => { state.transactions = state.transactions.filter(t => t.id !== id); }
+                idbWork: (tx) => ids.forEach(x => tx.objectStore('transactions').delete(x)),
+                applyState: () => { state.transactions = state.transactions.filter(t => !del.has(t.id)); }
             });
             if (!saved) return;
             renderAll();
@@ -2737,7 +3310,10 @@
                 category,
                 date: item.date,
                 note: typeof item.note === 'string' ? item.note.slice(0, 1000) : '',
-                createdAt: Number(item.createdAt) || Date.now()
+                createdAt: Number(item.createdAt) || Date.now(),
+                ...(POCKETS.some(p => p.id === item.pocket) ? { pocket: item.pocket } : {}),
+                ...(cleanId(item.transferId) ? { transferId: cleanId(item.transferId) } : {}),
+                ...(cleanId(item.debtId) ? { debtId: cleanId(item.debtId) } : {})
             };
         }
 
@@ -2814,6 +3390,11 @@
                                 ['cash', 'momo', 'bank'].forEach(k => { const v = Number(s.opening[k]); importedSettings.opening[k] = isFinite(v) && v > 0 ? v : 0; });
                             }
                             if (s.onboarded === true) importedSettings.onboarded = true;
+                            const str = (x, n = 60) => typeof x === 'string' ? x.trim().slice(0, n) : '';
+                            const pos = (x) => { const v = Number(x); return isFinite(v) && v > 0 ? v : 0; };
+                            if (Array.isArray(s.debts)) importedSettings.debts = s.debts.filter(d => d && str(d.person) && pos(d.amount)).slice(0, 200).map(d => ({ id: cleanId(d.id) || newId('debt'), dir: d.dir === 'borrowed' ? 'borrowed' : 'lent', person: str(d.person), amount: pos(d.amount), repaid: pos(d.repaid), date: isValidISODate(d.date) ? d.date : '', due: isValidISODate(d.due) ? d.due : '', closed: d.closed === true }));
+                            if (Array.isArray(s.goals)) importedSettings.goals = s.goals.filter(g => g && str(g.name) && pos(g.target)).slice(0, 50).map(g => ({ id: cleanId(g.id) || newId('goal'), name: str(g.name), target: pos(g.target), saved: pos(g.saved), date: isValidISODate(g.date) ? g.date : '', done: false, createdAt: Number(g.createdAt) || 0 }));
+                            if (Array.isArray(s.shortcuts)) importedSettings.shortcuts = s.shortcuts.filter(x => x && str(x.title, 40) && pos(x.amount)).slice(0, 8).map(x => ({ id: cleanId(x.id) || newId('sc'), title: str(x.title, 40), amount: pos(x.amount), category: CATEGORIES.some(c => c.id === x.category && !c.hidden) ? x.category : 'autre', pocket: POCKETS.some(p => p.id === x.pocket) ? x.pocket : 'cash' }));
                         }
                     }
                 } else if (name.endsWith('.csv')) {
@@ -2972,6 +3553,7 @@
             renderGame();
             renderBackupStatus();
             renderStorageStatus();
+            renderExtras();
         }
 
         function bindEvents() {
@@ -3091,6 +3673,7 @@
                 const category = document.getElementById('tx-category').value;
                 const date = document.getElementById('tx-date').value;
                 const note = document.getElementById('tx-note').value.trim();
+                const pocket = pocketMeta(document.getElementById('tx-pocket').value).id;
 
                 if (!amount || amount <= 0 || !title || !isValidISODate(date)) {
                     showToast('Vérifiez le montant, le titre et la date');
@@ -3101,9 +3684,9 @@
                 if (id) {
                     const existing = state.transactions.find(t => t.id === id);
                     if (!existing) return;
-                    record = { ...existing, type, amount, title, category, date, note };
+                    record = { ...existing, type, amount, title, category, date, note, pocket };
                 } else {
-                    record = { id: newId('tx'), type, amount, title, category, date, note, createdAt: Date.now() };
+                    record = { id: newId('tx'), type, amount, title, category, date, note, pocket, createdAt: Date.now() };
                 }
 
                 submitting = true;
@@ -3237,10 +3820,10 @@
                         const kv = tx.objectStore('kv_store');
                         kv.put({ key: 'budgets', value: emptyBudgets });
                         kv.put({ key: 'recurring', value: [] });
-                        kv.put({ key: 'settings', value: { ...state.settings, opening: null, onboarded: false } });
+                        kv.put({ key: 'settings', value: { ...state.settings, opening: null, onboarded: false, debts: [], goals: [], shortcuts: [], weekSeen: '' } });
                     },
                     applyState: () => {
-                        state.settings = { ...state.settings, opening: null, onboarded: false };
+                        state.settings = { ...state.settings, opening: null, onboarded: false, debts: [], goals: [], shortcuts: [], weekSeen: '' };
                         state.transactions = [];
                         state.budgets = emptyBudgets;
                         state.recurring = [];
@@ -3265,6 +3848,7 @@
             setupPWA();
             populateCategorySelectors();
             bindEvents();
+            bindExtras();
             await initDB();
             try {
                 await loadAllData();
@@ -3276,6 +3860,7 @@
             gameReady = true;
             renderAll();
             requestPersistentStorage();
+            takeAutoCopy();
             if (!state.settings.onboarded && state.transactions.length === 0 && (state.recurring || []).length === 0 && !window.__noOnboarding) openSetup();
         });
     </script>
